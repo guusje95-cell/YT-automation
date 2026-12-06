@@ -19,10 +19,18 @@ PAGES = {
               "ak_b1", "ak_p1", "ak_b2", "ak_base2", "ak_p2", "ak_b3", "ak_base3", "ak_p3", "ak_max", "ak_p4"]),
     "2026": ("https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen",
              ["ahk_max", "ahk_start", "ahk_pct", "ak_b1", "ak_p1", "ak_b2", "ak_base2", "ak_p2", "ak_b3", "ak_base3", "ak_p3", "ak_max", "ak_p4"]),
+    "kia": ("https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/investeringsaftrek-2026/kleinschaligheidsinvesteringsaftrek-2026",
+            ["kia_b1", "kia_fixed", "kia_b2", "kia_max", "kia_afbouw"]),
+    "rente": ("https://www.rijksoverheid.nl/themas/economie/bescherming-van-consumenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente",
+              ["rente_consument", "rente_handel"]),
 }
 
 
 def nl(key, v):
+    if key == "kia_afbouw":
+        return f"{v * 100:.2f}".replace(".", ",") + "%"
+    if key.startswith("rente"):
+        return (f"{v * 100:.1f}".rstrip("0").rstrip(".")).replace(".", ",") + "%"
     if key.endswith(("tarief", "pct")) or key.startswith("ak_p"):
         s = f"{v * 100:.3f}".rstrip("0").rstrip(".")
         if key.startswith("schijf"):
@@ -34,11 +42,12 @@ def nl(key, v):
 def main():
     missing = []
     for year, (url, keys) in PAGES.items():
+        pyear = year if year in P else "2026"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (params-check)"})
         html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
         text = re.sub(r"<[^>]+>|&nbsp;|\s+", " ", html).replace("\xa0", " ")
         for k in keys:
-            needle = nl(k, P[year][k])
+            needle = nl(k, P[pyear][k])
             variants = {needle, needle.replace("%", " %"), needle.rstrip("%"), needle.replace(",", ".")}  # the site itself sometimes uses a dot
             if not any(x in text for x in variants):
                 missing.append(f"{year} {k}={needle} not found on {url}")

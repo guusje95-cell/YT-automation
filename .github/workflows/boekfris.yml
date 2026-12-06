@@ -16,10 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -q && sudo apt-get install -yq libreoffice-calc
-      - run: pip install openpyxl==3.1.5
+      - run: pip install openpyxl==3.1.5 pillow
       - name: Build + test workbook (LibreOffice recalculation)
         working-directory: business/boekfris/product
-        run: python build_workbook.py --all && python test_workbook.py
+        run: |
+          python build_workbook.py --all && python build_cashflow.py --all
+          python test_workbook.py && python test_cashflow.py && python test_en.py
       - name: Build + test site (Playwright)
         working-directory: business/boekfris/site
         run: |

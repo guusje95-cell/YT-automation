@@ -23,7 +23,22 @@
     const zvw = Math.min(bel, p.zvw_max) * p.zvw_pct;
     return { ondernemersaftrek: za + sa, mkb, belastbaar: bel, ib_bruto: ib, ahk: k1, ak: k2, ib_netto: ibn, zvw, totaal: ibn + zvw };
   }
-  window.BF = { reserve, box1, ahk, ak };
+  function kia(i, year) {
+    const p = P[String(year || 2027)];
+    if (i < p.kia_min) return 0;
+    if (i <= p.kia_b1) return i * p.kia_pct;
+    if (i <= p.kia_b2) return p.kia_fixed;
+    if (i <= p.kia_max) return Math.max(0, p.kia_fixed - (i - p.kia_b2) * p.kia_afbouw);
+    return 0;
+  }
+  function incasso(h) {
+    const k = 0.15 * Math.min(h, 2500) + 0.10 * Math.max(0, Math.min(h, 5000) - 2500) + 0.05 * Math.max(0, Math.min(h, 10000) - 5000)
+      + 0.01 * Math.max(0, Math.min(h, 200000) - 10000) + 0.005 * Math.max(0, h - 200000);
+    return Math.max(40, Math.min(6775, k));
+  }
+  window.BF = { reserve, box1, ahk, ak, kia, incasso };
+  const EN = document.documentElement.lang === "en";
+  const L = (nl, en) => (EN ? en : nl);
 
   function rows(list) { return '<table class="br">' + list.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("") + "</table>"; }
 
@@ -32,11 +47,11 @@
       const w = num("winst"), y = val("jaar"), u = val("uren") === "ja", s = val("starter") === "ja";
       const r = reserve(w, y, u, s);
       const pct = w > 0 ? r.totaal / w : 0;
-      return `<div>Zet ongeveer opzij voor ${y}:</div><div class="big">${eur(r.totaal)}</div>
-        <div>${(pct * 100).toFixed(1).replace(".", ",")}% van je winst · ${eur(r.totaal / 12)} per maand</div>` +
-        rows([["Winst", eur(w)], ["Zelfstandigen- + startersaftrek", "− " + eur(r.ondernemersaftrek)], ["MKB-winstvrijstelling (12,7%)", "− " + eur(r.mkb)],
-          ["Belastbare winst", eur(r.belastbaar)], ["Inkomstenbelasting (bruto)", eur(r.ib_bruto)], ["Algemene heffingskorting", "− " + eur(r.ahk)],
-          ["Arbeidskorting", "− " + eur(r.ak)], ["Inkomstenbelasting", eur(r.ib_netto)], ["Bijdrage Zvw", eur(r.zvw)]]);
+      return `<div>${L("Zet ongeveer opzij voor", "Set aside roughly, for")} ${y}:</div><div class="big">${eur(r.totaal)}</div>
+        <div>${(pct * 100).toFixed(1).replace(".", L(",", "."))}% ${L("van je winst", "of your profit")} · ${eur(r.totaal / 12)} ${L("per maand", "per month")}</div>` +
+        rows([[L("Winst", "Profit"), eur(w)], [L("Zelfstandigen- + startersaftrek", "Self-employed + starter's deduction"), "− " + eur(r.ondernemersaftrek)], [L("MKB-winstvrijstelling (12,7%)", "SME profit exemption (12.7%)"), "− " + eur(r.mkb)],
+          [L("Belastbare winst", "Taxable profit"), eur(r.belastbaar)], [L("Inkomstenbelasting (bruto)", "Income tax (gross)"), eur(r.ib_bruto)], [L("Algemene heffingskorting", "General tax credit"), "− " + eur(r.ahk)],
+          [L("Arbeidskorting", "Labour tax credit"), "− " + eur(r.ak)], [L("Inkomstenbelasting", "Income tax"), eur(r.ib_netto)], [L("Bijdrage Zvw", "Zvw health contribution"), eur(r.zvw)]]);
     },
     uren() {
       const pw = num("pw"), wk = num("weken"), done = num("gedaan"), left = num("resterend");
@@ -67,6 +82,23 @@
         rows([["Benodigde omzet per jaar", eur(omzet)], ["Bedrijfskosten", eur(kosten)], ["Winst", eur(winst)],
           ["Inkomstenbelasting + Zvw", eur(r.totaal)], ["Pensioen (" + Math.round(pens * 100) + "% van winst)", eur(winst * pens)],
           ["AOV-premie", eur(aov)], ["Netto per maand", eur(netto / 12)], ["Declarabele uren per jaar", Math.round(uren)]]);
+    },
+    kia() {
+      const i = num("investering"), y = val("jaar"), k = kia(i, y), p = P[String(y)];
+      const benefit = k * 0.873 * 0.38;
+      return `<div>${L("Je investeringsaftrek (KIA)", "Your investment deduction (KIA)")}:</div><div class="big">${eur(k)}</div>` +
+        rows([[L("Totaal geïnvesteerd in bedrijfsmiddelen ≥ € 450", "Total invested in assets ≥ € 450"), eur(i)],
+          [L("Drempel", "Threshold"), eur(p.kia_min)], [L("Indicatief belastingvoordeel (±38% na MKB-vrijstelling)", "Indicative tax saving (±38% after SME exemption)"), eur(benefit)]]) +
+        (i > 0 && i < p.kia_min ? `<p>${L("Onder de drempel: geen KIA. Overweeg aankopen te bundelen in één jaar.", "Below the threshold: no KIA.")}</p>` : "");
+    },
+    incasso() {
+      const h = num("hoofdsom"), dagen = num("dagen"), soort = val("klant");
+      const rate = soort === "consument" ? P["2027"].rente_consument : P["2027"].rente_handel;
+      const k = h > 0 ? incasso(h) : 0, rente = h * rate * dagen / 365;
+      return `<div>${L("Incassokosten volgens de wettelijke staffel", "Statutory collection costs")}:</div><div class="big">${eur(k, 2)}</div>` +
+        rows([[L("Openstaand bedrag", "Outstanding amount"), eur(h, 2)], [L("Wettelijke rente", "Statutory interest") + ` (${(rate * 100).toFixed(1).replace(".", ",")}%, ${dagen} ${L("dagen", "days")})`, eur(rente, 2)],
+          [L("Totaal te vorderen", "Total claim"), eur(h + k + rente, 2)]]) +
+        (soort === "consument" ? `<p>${L("Consument: je mag incassokosten pas rekenen na een correcte 14-dagenbrief.", "Consumer: only after a compliant 14-day letter.")}</p>` : "");
     },
     btw() {
       const b = num("bedrag"), t = parseFloat(val("tarief")), mode = val("richting");

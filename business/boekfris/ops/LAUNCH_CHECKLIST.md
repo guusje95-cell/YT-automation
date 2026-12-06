@@ -11,6 +11,7 @@ which I am not allowed to do for you. After step 3, send me the values in **bold
 - [ ] Create a free account at gumroad.com (username e.g. `boekfris`). Set up payouts to your bank account yourself; I must not do this.
 - [ ] New product → Digital product → follow `sales/gumroad_listing.md` **Product 1** (upload the 2 .xlsx files from `product/dist/`, cover image and thumbnail from `sales/`).
 - [ ] Same for **Product 2 (Lite)**, price €0+.
+- [ ] Products 3–6 (Cashflowplanner €19, Bundel €39, English €29, English Lite €0+): same routine, copy in the same file. About 3 minutes each.
 - [ ] **Check the VAT display:** open your product page in a private window as an NL visitor. If checkout shows €29 + VAT, set the price to €23.97 so the total is €29.00.
 - [ ] Emails → Workflows: paste the texts from `sales/emails.md` (optional but recommended).
 - [ ] Settings → Advanced → create an application and copy its **access token** (for the automatic weekly report). Do not paste it in chat: add it in GitHub → repo Settings → Secrets → Actions as `GUMROAD_ACCESS_TOKEN`.
@@ -22,10 +23,13 @@ which I am not allowed to do for you. After step 3, send me the values in **bold
   - Build output directory: `business/boekfris/site/dist`
   - Project name: `boekfris` (→ https://boekfris.pages.dev)
 - [ ] In the Pages project: Metrics → enable Web Analytics (free, cookieless).
-- [ ] Send me: **Gumroad product URLs (2)**, **support email address** (a free mailbox you forward to yourself, or your existing one), **name / city / KVK number** for the legal pages. I'll fill in `site/config.json`; the production build refuses to run until these are set.
+- [ ] Send me: **Gumroad product URLs (6)**, **support email address** (a free mailbox you forward to yourself, or your existing one), **name / city / KVK number** for the legal pages. I'll fill in `site/config.json`; the production build refuses to run until these are set.
 
 ## 4. Search engines (5 min)
 - [ ] Google Search Console → add property `https://boekfris.pages.dev/` → choose "HTML file" verification → send me the file name; I add it to the site. Then submit `sitemap.xml`.
+
+## Optional, needs your approval because it costs money (I recommend yes, after the first Gumroad sales)
+- [ ] **Etsy shop** for the Dutch and English editions. Etsy charges about $0.20 per listing (6 listings ≈ €1.15 per 4 months), possibly a one-time setup fee, 6.5% transaction fee and payment fees. Why: Dutch zzp templates are almost absent on Etsy, and Etsy brings its own buyers. Reply "Etsy ja" and I'll prepare the listings.
 
 ## Not needed / explicitly not done
 - No domain purchase (boekfris.pages.dev is free; `boekfris.nl` would cost ~€10/yr and needs your approval).

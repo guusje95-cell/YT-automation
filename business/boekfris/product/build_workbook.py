@@ -132,6 +132,8 @@ def sheet_start(wb, lite):
     if not lite:
         lines += [
             ("5. Kosten, Uren en Kilometers bijhouden zoals ze komen. Bonnetjes bewaar je apart (bewaarplicht 7 jaar).", None),
+            ("   Aankopen vanaf € 450 (laptop, camera): btw via Kosten, het bedrag zelf in Investeringen (afschrijving + KIA gaan automatisch).", None),
+            ("   Klant betaalt niet? Tabblad Herinnering maakt de brief, met wettelijke rente en incassokosten.", None),
             ("6. Elk kwartaal: tabblad Btw-aangifte toont de bedragen per rubriek voor Mijn Belastingdienst Zakelijk.", None),
             ("7. Tabblad Dashboard: omzet, winst, urencriterium-voortgang, openstaande facturen en hoeveel je opzij moet zetten.", None),
         ]
@@ -238,6 +240,15 @@ def sheet_instellingen(wb, lite):
         "km_tarief": ("Kilometeraftrek privé-auto per km", EUR, ""),
         "kor_drempel": ("KOR omzetgrens", EUR0, ""),
         "urencriterium": ("Urencriterium (uren per jaar)", '0', ""),
+        "kia_min": ("KIA: minimaal investeren", EUR0, "Per bedrijfsmiddel minimaal € 450"),
+        "kia_b1": ("KIA: 28% tot en met", EUR0, ""),
+        "kia_pct": ("KIA: percentage", '0%', ""),
+        "kia_fixed": ("KIA: vast bedrag", EUR0, ""),
+        "kia_b2": ("KIA: vast bedrag tot en met", EUR0, ""),
+        "kia_afbouw": ("KIA: afbouw %", '0.00%', ""),
+        "kia_max": ("KIA: geen aftrek boven", EUR0, "2027: tabel nog niet gepubliceerd, 2026-tabel gebruikt"),
+        "rente_consument": ("Wettelijke rente consumenten", '0.0%', "Wijzigt per half jaar"),
+        "rente_handel": ("Wettelijke handelsrente", '0.0%', "Wijzigt per half jaar"),
     }
     y26, y27 = PARAMS["years"]["2026"], PARAMS["years"]["2027"]
     for key, (lab, fmt, note) in labels.items():
@@ -369,9 +380,9 @@ def sheet_kosten(wb):
     for r in range(2, LAST + 1):
         ws[f"G{r}"] = (f'=IF(E{r}="","",ROUND(E{r}-E{r}/(1+IFERROR(INDEX(lst_kbtw_rate,MATCH(F{r},lst_kbtw,0)),0)),2))')
         ws[f"H{r}"] = f'=IF(E{r}="","",E{r}-G{r})'
-        ws[f"J{r}"] = f'=IF(E{r}="","",H{r}*IF(I{r}="",1,I{r}))'
+        ws[f"J{r}"] = f'=IF(E{r}="","",IF(D{r}="Investering (≥€450)",0,H{r}*IF(I{r}="",1,I{r})))'
         ws[f"K{r}"] = f'=IF(E{r}="","",IF(set_kor="Ja",0,G{r}*IF(I{r}="",1,I{r})))'
-        ws[f"L{r}"] = (f'=IF(E{r}="","",IF(OR(D{r}="Investering (≥€450)",H{r}>=450),"Mogelijk afschrijven i.p.v. direct aftrekken",'
+        ws[f"L{r}"] = (f'=IF(E{r}="","",IF(OR(D{r}="Investering (≥€450)",H{r}>=450),IF(D{r}="Investering (≥€450)","Btw terug; afschrijven via tabblad Investeringen","Mogelijk afschrijven: kies categorie Investering"),'
                        f'IF(D{r}="Representatie","Representatie: aftrek beperkt","")))')
         ws[f"M{r}"] = f'=IF(A{r}="","",YEAR(A{r}))'
         ws[f"N{r}"] = f'=IF(A{r}="","",ROUNDUP(MONTH(A{r})/3,0))'
@@ -494,58 +505,152 @@ def sheet_belasting(wb):
     ws["A1"].font = H1
     ws["A2"] = "Schatting inkomstenbelasting + bijdrage Zvw over je winst uit onderneming. Geen aangifte, geen advies."
     ws["A2"].font = SMALL
+    # (key, label, formula with {key} placeholders -> B<row>, number format, note)
     rows = [
-        ("Omzet excl. btw (boekjaar, tot nu toe)", "=SUMIFS(f_excl,f_jaar,set_jaar)", EUR, "Uit tabblad Facturen"),
-        ("Kosten aftrekbaar (tot nu toe)", "=SUMIFS(k_aftrek,k_jaar,set_jaar)", EUR, "Uit tabblad Kosten"),
-        ("Kilometeraftrek (tot nu toe)", "=SUMIFS(km_aftrek,km_jaar,set_jaar)", EUR, "Uit tabblad Kilometers"),
-        ("Winst tot nu toe", "=B4-B5-B6", EUR, ""),
-        ("Maanden verstreken in boekjaar", "=IF(YEAR(TODAY())=set_jaar,MAX(1,MONTH(TODAY()),MAX(E4:E15)),MAX(1,IF(YEAR(TODAY())>set_jaar,12,MAX(E4:E15))))", '0', "Lopend jaar: huidige maand; anders laatste maand met gegevens"),
-        ("Verwachte jaarwinst", '=IF(set_verwacht<>"",set_verwacht,B7/B8*12)', EUR, "Jouw invoer in Instellingen, anders doorgetrokken"),
-        ("Uren tot nu toe", "=SUMIFS(u_uren,u_jaar,set_jaar)", '0', "Uit tabblad Uren"),
-        ("Verwachte uren op jaarbasis", "=B10/B8*12", '0', ""),
-        ("Urencriterium gehaald?", '=IF(set_urenkeuze="Ja","Ja",IF(set_urenkeuze="Nee","Nee",IF(B11>=p_urencriterium,"Ja","Nee")))', None, "Auto = op basis van verwachte uren"),
-        ("Zelfstandigenaftrek", '=IF(B12="Ja",p_zelfstandigenaftrek,0)', EUR, ""),
-        ("Startersaftrek", '=IF(AND(B12="Ja",set_starter="Ja"),p_startersaftrek,0)', EUR, ""),
-        ("Winst na ondernemersaftrek", "=MAX(0,B9-B13-B14)", EUR, ""),
-        ("MKB-winstvrijstelling", "=B15*p_mkb_vrijstelling", EUR, ""),
-        ("Belastbare winst (box 1)", "=B15-B16", EUR, ""),
-        ("Inkomstenbelasting box 1 (bruto)",
-         "=MIN(B17,p_schijf1_grens)*p_schijf1_tarief+MAX(0,MIN(B17,p_schijf2_grens)-p_schijf1_grens)*p_schijf2_tarief+MAX(0,B17-p_schijf2_grens)*p_schijf3_tarief",
-         EUR, ""),
-        ("Algemene heffingskorting", "=MAX(0,p_ahk_max-MAX(0,B17-p_ahk_start)*p_ahk_pct)", EUR, "Aanname: geen ander inkomen"),
-        ("Arbeidskorting",
-         "=IF(B17<=p_ak_b1,B17*p_ak_p1,IF(B17<=p_ak_b2,p_ak_base2+(B17-p_ak_b1)*p_ak_p2,IF(B17<=p_ak_b3,p_ak_base3+(B17-p_ak_b2)*p_ak_p3,MAX(0,p_ak_max-(B17-p_ak_b3)*p_ak_p4))))",
-         EUR, ""),
-        ("Inkomstenbelasting na kortingen", "=MAX(0,B18-B19-B20)", EUR, ""),
-        ("Inkomensafhankelijke bijdrage Zvw", "=MIN(B17,p_zvw_max)*p_zvw_pct", EUR, ""),
-        ("Totaal te reserveren voor het jaar (schatting)", "=B21+B22", EUR, ""),
-        ("Effectief % van verwachte winst", "=IF(B9>0,B23/B9,0)", PCT, ""),
-        ("Nu al opzij zetten (naar rato)", "=B23*B8/12", EUR, "Schatting voor de verstreken maanden"),
+        ("omzet", "Omzet excl. btw (boekjaar, tot nu toe)", "=SUMIFS(f_excl,f_jaar,set_jaar)", EUR, "Uit tabblad Facturen"),
+        ("kosten", "Kosten aftrekbaar (tot nu toe)", "=SUMIFS(k_aftrek,k_jaar,set_jaar)", EUR, "Uit tabblad Kosten (investeringen niet: die worden afgeschreven)"),
+        ("km", "Kilometeraftrek (tot nu toe)", "=SUMIFS(km_aftrek,km_jaar,set_jaar)", EUR, "Uit tabblad Kilometers"),
+        ("afs", "Afschrijvingen (heel boekjaar)", "=inv_afschr_jaar", EUR, "Uit tabblad Investeringen"),
+        ("mnd", "Maanden verstreken in boekjaar", "=IF(YEAR(TODAY())=set_jaar,MAX(1,MONTH(TODAY()),MAX(E4:E15)),MAX(1,IF(YEAR(TODAY())>set_jaar,12,MAX(E4:E15))))", '0', "Lopend jaar: huidige maand; anders laatste maand met gegevens"),
+        ("ytd", "Winst tot nu toe", "={omzet}-{kosten}-{km}-{afs}*{mnd}/12", EUR, "Afschrijving naar rato"),
+        ("verw", "Verwachte jaarwinst", '=IF(set_verwacht<>"",set_verwacht,({omzet}-{kosten}-{km})/{mnd}*12-{afs})', EUR, "Jouw invoer in Instellingen, anders doorgetrokken"),
+        ("kia", "Kleinschaligheidsinvesteringsaftrek (KIA)",
+         "=IF(inv_kia_basis<p_kia_min,0,IF(inv_kia_basis<=p_kia_b1,inv_kia_basis*p_kia_pct,IF(inv_kia_basis<=p_kia_b2,p_kia_fixed,IF(inv_kia_basis<=p_kia_max,MAX(0,p_kia_fixed-(inv_kia_basis-p_kia_b2)*p_kia_afbouw),0))))",
+         EUR, "Over investeringen ≥ € 450 in het boekjaar"),
+        ("winst", "Winst na investeringsaftrek", "={verw}-{kia}", EUR, ""),
+        ("uren", "Uren tot nu toe", "=SUMIFS(u_uren,u_jaar,set_jaar)", '0', "Uit tabblad Uren"),
+        ("urenj", "Verwachte uren op jaarbasis", "={uren}/{mnd}*12", '0', ""),
+        ("urenok", "Urencriterium gehaald?", '=IF(set_urenkeuze="Ja","Ja",IF(set_urenkeuze="Nee","Nee",IF({urenj}>=p_urencriterium,"Ja","Nee")))', None, "Auto = op basis van verwachte uren"),
+        ("za", "Zelfstandigenaftrek", '=IF({urenok}="Ja",p_zelfstandigenaftrek,0)', EUR, ""),
+        ("sa", "Startersaftrek", '=IF(AND({urenok}="Ja",set_starter="Ja"),p_startersaftrek,0)', EUR, ""),
+        ("na", "Winst na ondernemersaftrek", "=MAX(0,{winst}-{za}-{sa})", EUR, ""),
+        ("mkb", "MKB-winstvrijstelling", "={na}*p_mkb_vrijstelling", EUR, ""),
+        ("bel", "Belastbare winst (box 1)", "={na}-{mkb}", EUR, ""),
+        ("ib", "Inkomstenbelasting box 1 (bruto)",
+         "=MIN({bel},p_schijf1_grens)*p_schijf1_tarief+MAX(0,MIN({bel},p_schijf2_grens)-p_schijf1_grens)*p_schijf2_tarief+MAX(0,{bel}-p_schijf2_grens)*p_schijf3_tarief", EUR, ""),
+        ("ahk", "Algemene heffingskorting", "=MAX(0,p_ahk_max-MAX(0,{bel}-p_ahk_start)*p_ahk_pct)", EUR, "Aanname: geen ander inkomen"),
+        ("ak", "Arbeidskorting",
+         "=IF({bel}<=p_ak_b1,{bel}*p_ak_p1,IF({bel}<=p_ak_b2,p_ak_base2+({bel}-p_ak_b1)*p_ak_p2,IF({bel}<=p_ak_b3,p_ak_base3+({bel}-p_ak_b2)*p_ak_p3,MAX(0,p_ak_max-({bel}-p_ak_b3)*p_ak_p4))))", EUR, ""),
+        ("ibn", "Inkomstenbelasting na kortingen", "=MAX(0,{ib}-{ahk}-{ak})", EUR, ""),
+        ("zvw", "Inkomensafhankelijke bijdrage Zvw", "=MIN({bel},p_zvw_max)*p_zvw_pct", EUR, ""),
+        ("tot", "Totaal te reserveren voor het jaar (schatting)", "={ibn}+{zvw}", EUR, ""),
+        ("pct", "Effectief % van verwachte winst", "=IF({verw}>0,{tot}/{verw},0)", PCT, ""),
+        ("nu", "Nu al opzij zetten (naar rato)", "={tot}*{mnd}/12", EUR, "Schatting voor de verstreken maanden"),
     ]
-    for i, (lab, f, fmt, note) in enumerate(rows, start=4):
-        ws.cell(row=i, column=1, value=lab)
-        c = ws.cell(row=i, column=2, value=f)
+    rown = {k: 4 + i for i, (k, *_r) in enumerate(rows)}
+    refs = {k: f"B{r}" for k, r in rown.items()}
+    for k, lab, f, fmt, note in rows:
+        r = rown[k]
+        ws.cell(row=r, column=1, value=lab)
+        c = ws.cell(row=r, column=2, value=f.format(**refs))
         if fmt:
             c.number_format = fmt
-        ws.cell(row=i, column=3, value=note).font = SMALL
+        ws.cell(row=r, column=3, value=note).font = SMALL
     for m in range(1, 13):  # helper: months that contain data
         ws.cell(row=3 + m, column=5, value=f"=IF(COUNTIFS(f_jaar,set_jaar,f_maand,{m})+COUNTIFS(u_jaar,set_jaar,u_maand,{m})>0,{m},0)")
         ws.cell(row=3 + m, column=5).font = Font(color="FFFFFF")
     ws.column_dimensions["E"].hidden = True
-    for rr in (23, 25):
-        ws[f"A{rr}"].font = Font(bold=True)
-        ws[f"B{rr}"].font = Font(bold=True)
-        ws[f"B{rr}"].fill = MINT_FILL
-    name(wb, "res_totaal", "'Belasting reserveren'!$B$23")
-    name(wb, "res_nu", "'Belasting reserveren'!$B$25")
-    name(wb, "res_pct", "'Belasting reserveren'!$B$24")
-    name(wb, "res_urenok", "'Belasting reserveren'!$B$12")
-    ws["A27"] = ("Let op: heffingskortingen worden in de praktijk deels via je partner of loon verrekend. Heb je naast je onderneming "
-                 "een baan, dan valt je reservering hoger uit dan hier berekend. Vraag bij twijfel een voorlopige aanslag aan in Mijn Belastingdienst.")
-    ws["A27"].font = SMALL
-    ws["A27"].alignment = Alignment(wrap_text=True)
-    ws.merge_cells("A27:C27")
-    ws.row_dimensions[27].height = 42
+    for k in ("tot", "nu"):
+        ws[f"A{rown[k]}"].font = Font(bold=True)
+        ws[f"B{rown[k]}"].font = Font(bold=True)
+        ws[f"B{rown[k]}"].fill = MINT_FILL
+    for k in ("tot", "nu", "pct", "urenok", "ytd", "verw", "kia", "winst"):
+        name(wb, f"res_{k}", f"'Belasting reserveren'!$B${rown[k]}")
+    note_row = rown["nu"] + 2
+    ws[f"A{note_row}"] = ("Let op: heffingskortingen worden in de praktijk deels via je partner of loon verrekend. Heb je naast je onderneming "
+                          "een baan, dan valt je reservering hoger uit dan hier berekend. Vraag bij twijfel een voorlopige aanslag aan in Mijn Belastingdienst.")
+    ws[f"A{note_row}"].font = SMALL
+    ws[f"A{note_row}"].alignment = Alignment(wrap_text=True)
+    ws.merge_cells(f"A{note_row}:C{note_row}")
+    ws.row_dimensions[note_row].height = 42
+
+
+def sheet_investeringen(wb):
+    ws = wb.create_sheet("Investeringen")
+    header(ws, 1, ["Omschrijving", "Aanschafdatum", "Bedrag excl. btw", "Restwaarde", "Jaren afschrijven", "Telt mee voor KIA",
+                   "Afgeschreven vóór boekjaar", "Afschrijving boekjaar", "Boekwaarde eind boekjaar", "Let op"],
+           [30, 13, 15, 12, 10, 11, 15, 15, 15, 40])
+    LASTI = 101
+    for r in range(2, LASTI + 1):
+        base = f"(C{r}-D{r})"
+        mb = f"MAX(0,(set_jaar-YEAR(B{r}))*12-(MONTH(B{r})-1))"          # months used before book year
+        mt = f"IF(YEAR(B{r})>set_jaar,0,IF(YEAR(B{r})=set_jaar,13-MONTH(B{r}),12))"  # months in book year
+        ws[f"F{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",IF(AND(YEAR(B{r})=set_jaar,C{r}>=450),"Ja","Nee"))'
+        ws[f"G{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",MIN({base},{base}/MAX(1,E{r})/12*{mb}))'
+        ws[f"H{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",MAX(0,MIN({base}-G{r},{base}/MAX(1,E{r})/12*{mt})))'
+        ws[f"I{r}"] = f'=IF(OR(B{r}="",C{r}=""),"",IF(YEAR(B{r})>set_jaar,"",C{r}-G{r}-H{r}))'
+        ws[f"J{r}"] = (f'=IF(C{r}="","",IF(C{r}<450,"Onder € 450: gewoon als kosten boeken",IF(E{r}<5,"Minimaal 5 jaar (max. 20% per jaar)",'
+                       f'IF(D{r}>C{r},"Restwaarde hoger dan aanschaf",""))))')
+        ws[f"E{r}"] = 5 if r == 2 else None
+    style_range(ws, "ABCDE", 2, LASTI, fill=IN_FILL)
+    style_range(ws, "B", 2, LASTI, fmt=DATE)
+    style_range(ws, "CDGHI", 2, LASTI, fmt=EUR)
+    ws["L1"] = "Bedrijfsmiddelen vanaf € 450 excl. btw schrijf je af (max. 20% per jaar). Btw op de aankoop vraag je wél direct terug via tabblad Kosten (categorie Investering)."
+    ws["L1"].font = SMALL
+    name(wb, "inv_afschr_jaar", f"Investeringen!$K$2")
+    ws["K1"] = "Totaal afschrijving"
+    ws["K2"] = f"=SUM(H2:H{LASTI})"
+    ws["K3"] = "Investeringen KIA"
+    ws["K4"] = f'=SUMIFS(C2:C{LASTI},F2:F{LASTI},"Ja")'
+    for c in ("K2", "K4"):
+        ws[c].number_format = EUR
+        ws[c].fill = MINT_FILL
+    name(wb, "inv_kia_basis", "Investeringen!$K$4")
+
+
+def sheet_herinnering(wb):
+    ws = wb.create_sheet("Herinnering")
+    ws.sheet_view.showGridLines = False
+    ws.column_dimensions["A"].width = 3
+    ws.column_dimensions["B"].width = 42
+    ws.column_dimensions["C"].width = 18
+    ws.column_dimensions["D"].width = 60
+    ws["B1"] = "Betalingsherinnering & aanmaning"
+    ws["B1"].font = H1
+    inputs = [("Factuurnummer", ""), ("Klant is een", "Bedrijf"), ("Soort brief", "Herinnering"), ("Datum brief", "=TODAY()")]
+    for i, (lab, v) in enumerate(inputs, start=3):
+        ws[f"B{i}"] = lab
+        ws[f"C{i}"] = v
+        ws[f"C{i}"].fill, ws[f"C{i}"].border = IN_FILL, BOX
+    ws["C6"].number_format = DATE
+    dv1 = DataValidation(type="list", formula1='"Bedrijf,Consument"')
+    dv2 = DataValidation(type="list", formula1='"Herinnering,Aanmaning,Laatste aanmaning"')
+    ws.add_data_validation(dv1); dv1.add("C4")
+    ws.add_data_validation(dv2); dv2.add("C5")
+    calc = [
+        ("Klant", '=IFERROR(INDEX(f_klant,MATCH($C$3,f_nr,0)),"")', None),
+        ("Openstaand bedrag (incl. btw)", "=SUMIFS(f_incl,f_nr,$C$3)", EUR),
+        ("Vervaldatum", '=IFERROR(INDEX(f_verval,MATCH($C$3,f_nr,0)),"")', DATE),
+        ("Dagen te laat", '=IF(C10="","",MAX(0,$C$6-C10))', '0'),
+        ("Wettelijke rente per jaar", '=IF($C$4="Consument",p_rente_consument,p_rente_handel)', '0.0%'),
+        ("Wettelijke rente tot briefdatum", '=IF(C11="",0,ROUND(C9*C12*C11/365,2))', EUR),
+        ("Incassokosten (wettelijke staffel)",
+         "=MAX(40,MIN(6775,0.15*MIN(C9,2500)+0.1*MAX(0,MIN(C9,5000)-2500)+0.05*MAX(0,MIN(C9,10000)-5000)+0.01*MAX(0,MIN(C9,200000)-10000)+0.005*MAX(0,C9-200000)))", EUR),
+        ("Mag je incassokosten nu rekenen?",
+         '=IF(C11="","",IF(C11<=0,"Nee, nog niet te laat",IF($C$4="Bedrijf","Ja (bedrijf: vanaf de dag na de vervaldatum, tenzij anders afgesproken)",'
+         'IF($C$5="Laatste aanmaning","Ja, als de eerdere aanmaning een 14-dagenbrief was","Nog niet: stuur eerst de aanmaning (14-dagenbrief)"))))', None),
+    ]
+    for i, (lab, f, fmt) in enumerate(calc, start=8):
+        ws[f"B{i}"] = lab
+        ws[f"C{i}"] = f
+        if fmt:
+            ws[f"C{i}"].number_format = fmt
+        ws[f"C{i}"].fill = GREY_FILL
+    ws["B17"] = "Brieftekst (kopieer naar je e-mail)"
+    ws["B17"].font = H2
+    ws["B18"] = ('=IF($C$3="","Typ hierboven een factuurnummer.",'
+                 'IF($C$5="Herinnering","Beste "&C8&","&CHAR(10)&CHAR(10)&"Volgens onze administratie staat factuur "&$C$3&" van "&"€ "&FIXED(C9,2)&" nog open. De vervaldatum was "&DAY(C10)&"-"&MONTH(C10)&"-"&YEAR(C10)&". Waarschijnlijk is dit aan je aandacht ontsnapt. Wil je het bedrag binnen 7 dagen overmaken op "&set_iban&" o.v.v. "&$C$3&"? Is de betaling al onderweg, dan kun je deze herinnering negeren."&CHAR(10)&CHAR(10)&"Met vriendelijke groet,"&CHAR(10)&set_naam&CHAR(10)&set_bedrijf,'
+                 'IF($C$4="Consument","Beste "&C8&","&CHAR(10)&CHAR(10)&"Factuur "&$C$3&" van "&"€ "&FIXED(C9,2)&" is ondanks onze herinnering nog niet betaald. Wij geven je de gelegenheid het bedrag binnen 14 dagen na ontvangst van deze brief te betalen, op "&set_iban&" o.v.v. "&$C$3&". Betaal je niet binnen deze termijn, dan zijn wij genoodzaakt incassokosten in rekening te brengen van "&"€ "&FIXED(C14,2)&", vermeerderd met de wettelijke rente."&CHAR(10)&CHAR(10)&"Met vriendelijke groet,"&CHAR(10)&set_naam&CHAR(10)&set_bedrijf,'
+                 '"Geachte heer/mevrouw,"&CHAR(10)&CHAR(10)&"Factuur "&$C$3&" van "&"€ "&FIXED(C9,2)&" is "&C11&" dagen na de vervaldatum nog niet voldaan. Wij verzoeken u het openstaande bedrag, vermeerderd met de wettelijke handelsrente ("&"€ "&FIXED(C13,2)&") en buitengerechtelijke incassokosten ("&"€ "&FIXED(C14,2)&"), totaal "&"€ "&FIXED(C9+C13+C14,2)&", binnen 7 dagen over te maken op "&set_iban&" o.v.v. "&$C$3&"."&CHAR(10)&CHAR(10)&"Met vriendelijke groet,"&CHAR(10)&set_naam&CHAR(10)&set_bedrijf)))')
+    ws["B18"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("B18:D30")
+    ws["B32"] = ("Staffel: Besluit vergoeding voor buitengerechtelijke incassokosten (15% over de eerste € 2.500, min. € 40, max. € 6.775). "
+                 "Consumenten: incassokosten pas na een 14-dagenbrief die aan de wettelijke eisen voldoet. Rente: Rijksoverheid, wettelijke rente. "
+                 "Geen juridisch advies; bij twijfel: Juridisch Loket.")
+    ws["B32"].font = SMALL
+    ws["B32"].alignment = Alignment(wrap_text=True)
+    ws.merge_cells("B32:D33")
+    ws.row_dimensions[32].height = 30
 
 
 def sheet_dashboard(wb, lite):
@@ -569,7 +674,7 @@ def sheet_dashboard(wb, lite):
         kpis[4] = ("Urencriterium voortgang", "=SUMIFS(u_uren,u_jaar,set_jaar)/p_urencriterium", '0%')
         kpis += [
             ("Kosten (aftrekbaar)", "=SUMIFS(k_aftrek,k_jaar,set_jaar)+SUMIFS(km_aftrek,km_jaar,set_jaar)", EUR0),
-            ("Winst tot nu toe", "=B3-B9", EUR0),
+            ("Winst tot nu toe", "=res_ytd", EUR0),
             ("Reserveer nu voor IB + Zvw", "=res_nu", EUR0),
             ("Btw te betalen dit jaar (som)", "=btw_jaar", EUR0),
             ("KOR-check", '=IF(B3>p_kor_drempel,"Omzet boven KOR-grens",IF(B3>0.8*p_kor_drempel,"Let op: bijna KOR-grens","OK"))', None),
@@ -600,6 +705,7 @@ def sheet_dashboard(wb, lite):
     chart = BarChart()
     chart.type = "col"
     chart.title = "Omzet" + ("" if lite else " en kosten") + " per maand"
+    chart._bf_title = "Omzet" + ("" if lite else " en kosten") + " per maand"
     chart.height, chart.width = 7.5, 18
     ncols = 1 if lite else 2
     data = Reference(ws, min_col=5, max_col=4 + ncols, min_row=top, max_row=top + 12)
@@ -661,14 +767,19 @@ def fill_demo(wb, lite):
             r += 1
     wk[f"A{r}"], wk[f"B{r}"], wk[f"C{r}"], wk[f"D{r}"], wk[f"E{r}"], wk[f"F{r}"] = (
         dt.date(year, 3, 10), "Apple", "Laptop", "Investering (≥€450)", 1999.0, "21%")
-    wk[f"I{r}"] = 1
+    wi = wb["Investeringen"]
+    for i, (oms, d, amt, rest) in enumerate([("Laptop", dt.date(year, 3, 10), 1652.07, 0), ("Camera (2025)", dt.date(year - 2, 6, 1), 2400, 400),
+                                             ("Bureau + stoel", dt.date(year, 9, 1), 1450, 0)], start=2):
+        wi[f"A{i}"], wi[f"B{i}"], wi[f"C{i}"], wi[f"D{i}"], wi[f"E{i}"] = oms, d, amt, rest, 5
+    wb["Herinnering"]["C3"] = f"{year}-023"
+    wb["Herinnering"]["C6"] = dt.date(year + 1, 1, 20)
     wm = wb["Kilometers"]
     for i in range(2, 40):
         wm[f"A{i}"], wm[f"B{i}"], wm[f"C{i}"], wm[f"D{i}"], wm[f"E{i}"] = (
             dt.date(year, (i % 12) + 1, 15), "Utrecht", "Amsterdam", "Klantbezoek Studio Noord", 86)
 
 
-def build(lite=False, demo=False, out=None):
+def build(lite=False, demo=False, out=None, lang="nl"):
     wb = Workbook()
     sheet_start(wb, lite)
     sheet_lijsten(wb)
@@ -680,6 +791,8 @@ def build(lite=False, demo=False, out=None):
     sheet_uren(wb)
     if not lite:
         sheet_km(wb)
+        sheet_investeringen(wb)
+        sheet_herinnering(wb)
         sheet_btw(wb)
         sheet_belasting(wb)
     sheet_dashboard(wb, lite)
@@ -690,12 +803,26 @@ def build(lite=False, demo=False, out=None):
                               "00000000", "NL000000000B01", "NL00 BANK 0000 0000 00", "info@voorbeeld.invalid"]):
             wb["Instellingen"][cell] = val
     order = ["Start", "Dashboard", "Instellingen", "Facturen", "Factuur"] + ([] if lite else ["Kosten"]) + ["Uren"] + \
-            ([] if lite else ["Kilometers", "Btw-aangifte", "Belasting reserveren"]) + ["Lijsten"]
+            ([] if lite else ["Kilometers", "Investeringen", "Herinnering", "Btw-aangifte", "Belasting reserveren"]) + ["Lijsten"]
     wb._sheets = [wb[s] for s in order]
     for s in wb.worksheets:
         s.sheet_properties.tabColor = GREEN if s.title in ("Start", "Dashboard") else None
     wb.calculation.fullCalcOnLoad = True
     edition = "Lite" if lite else "2027"
+    if lang == "en":
+        from translate_en import translate_wb, T as EN
+        areas = {ws.title: ws.print_area for ws in wb.worksheets if ws.print_area}
+        translate_wb(wb)
+        for ws in wb.worksheets:
+            for ch in ws._charts:
+                if getattr(ch, "_bf_title", None):
+                    ch.title = EN[ch._bf_title]
+        from translate_en import SHEETS
+        for nl, area in areas.items():
+            wb[SHEETS[nl]].print_area = area.split("!")[-1].replace("$", "")
+        fname = out or HERE / "dist" / f"Boekfris-Dutch-Freelancer-Admin-{edition}-EN{'-EXAMPLE' if demo else ''}.xlsx"
+        wb.save(fname)
+        return fname
     fname = out or HERE / "dist" / f"Boekfris-Zzp-Administratie-{edition}{'-VOORBEELD' if demo else ''}.xlsx"
     wb.save(fname)
     return fname
@@ -708,8 +835,9 @@ if __name__ == "__main__":
     ap.add_argument("--all", action="store_true", help="build every edition")
     a = ap.parse_args()
     if a.all:
-        for lite in (False, True):
-            for demo in (False, True):
-                print(build(lite, demo))
+        for lang in ("nl", "en"):
+            for lite in (False, True):
+                for demo in (False, True):
+                    print(build(lite, demo, lang=lang))
     else:
         print(build(a.lite, a.demo))

@@ -31,6 +31,13 @@ try {
     }
   }
   ok(errors.length === 0, "no console errors " + JSON.stringify(errors));
+  ok(seen.has("/en/") && seen.has("/producten/") && seen.has("/tools/kia-berekenen.html"), "new pages reachable by links");
+  const unresolved = [];
+  for (const u of [...seen].filter((x) => x.endsWith(".html") || x.endsWith("/"))) {
+    const html = await (await page.request.get(B + u)).text();
+    if (/\{+[A-Z_]+\}+/.test(html)) unresolved.push(u);
+  }
+  ok(unresolved.length === 0, "no unresolved placeholders " + unresolved.join(","));
   // calculator vs python reference
   await page.goto(B + "/tools/belasting-reserveren.html");
   let n = 0, bad = 0;
@@ -40,6 +47,10 @@ try {
     n++; if (Math.abs(js - v) > 0.01) { bad++; console.log("  mismatch", k, js, v); }
   }
   ok(n > 0 && bad === 0, `JS reserve matches Python reference on ${n} cases`);
+  const kiaRef = { 1000: 0, 5000: 1400, 100000: 20072, 200000: 14987.6, 400000: 0 };
+  for (const [i, v] of Object.entries(kiaRef)) ok(Math.abs((await page.evaluate((i) => window.BF.kia(+i, "2026"), i)) - v) < 0.01, `KIA ${i} -> ${v}`);
+  const incRef = { 100: 40, 2500: 375, 10000: 875, 10000000: 6775 };
+  for (const [h, v] of Object.entries(incRef)) ok(Math.abs((await page.evaluate((h) => window.BF.incasso(+h), h)) - v) < 0.01, `incasso ${h} -> ${v}`);
   await page.fill("#winst", "60000");
   const txt = await page.textContent(".out");
   ok(/13\.953/.test(txt), "UI shows € 13.953 for 60.000 (2027): " + txt.slice(0, 60));
@@ -48,6 +59,10 @@ try {
   ok(/€ \d+,\d\d/.test(t), "uurtarief output " + t);
   await page.goto(B + "/tools/btw-berekenen.html");
   ok((await page.textContent(".out .big")).includes("121,00"), "btw 100 excl -> 121,00 incl");
+  await page.goto(B + "/en/tax-reserve-calculator.html");
+  ok((await page.textContent(".out")).includes("Set aside"), "English calculator output in English");
+  await page.goto(B + "/tools/incassokosten-berekenen.html");
+  ok((await page.textContent(".out .big")).includes("187,50"), "incasso 1250 -> 187,50");
   // mobile
   const m = await browser.newContext({ ...devices["iPhone 13"] });
   const mp = await m.newPage();

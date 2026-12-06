@@ -1,8 +1,9 @@
 # Boekfris — zzp-administratie in Excel
 
-An AI-operated digital-product business: a Dutch Excel/Google Sheets workbook for freelancers (zzp'ers):
-invoices, hours (urencriterium), costs, mileage, VAT return per quarter and the income-tax reserve. Sold once
-(€29) through Gumroad, which is merchant of record. Free calculators on boekfris.pages.dev bring in buyers.
+An AI-operated digital-product business for freelancers (zzp'ers) in the Netherlands, sold once (no subscription)
+through Gumroad, which is merchant of record. Product line: Lite (free), Zzp-administratie 2027 (€29), Cashflowplanner
+(€19), Bundel (€39), English edition (€29 + free Lite). Free calculators on boekfris.pages.dev bring in buyers.
+Growth plan (Dutch): `strategy/groeiplan.md`.
 
 **Status:** built and tested; launch waits on the owner's account steps → `ops/LAUNCH_CHECKLIST.md`.
 

@@ -29,3 +29,9 @@ Uitleg belastingreservering; noem Boekfris 2027 één keer, met prijs. Alleen ve
 
 ## Annual edition (December)
 Boekfris 2028: email only buyers who opted in, offer the new edition. Never auto-renew; never a subscription.
+
+## Cross-sell (only to buyers who opted in)
+**Boekfris 2027 buyers, day 45 — Subject: Zie je de btw-rekening van april al aankomen?**
+Short explanation of cashflow gaps around VAT deadlines, plus a link to the Cashflowplanner (€19). Bundle buyers excluded.
+**Lite users, day 21 — Subject: Je administratie compleet voor € 39**
+The Bundel offer. Sent once, with an unsubscribe link.

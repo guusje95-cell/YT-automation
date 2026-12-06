@@ -63,3 +63,53 @@ Veel plezier met Boekfris Lite! Wil je later ook btw-aangifte en belasting reser
 ## Discover / tags
 Category: Business & Money → Accounting (or "Spreadsheets"). Tags: zzp, administratie, excel, factuur, urenregistratie, btw, belasting, freelancer, Nederland, boekhouding.
 Note: Gumroad charges 30% on sales that come through its Discover marketplace (vs 10% + $0.50 direct). Our own channels link directly.
+
+---
+## Product 3 — Boekfris Cashflowplanner (paid)
+- **Name:** Boekfris Cashflowplanner — 12 maanden vooruit (Excel)
+- **URL slug:** `cashflow` · **Price:** €19
+- **Files:** `product/dist/Boekfris-Cashflowplanner.xlsx`, `product/dist/Boekfris-Cashflowplanner-VOORBEELD.xlsx`
+- **Image:** `site/assets/img/cashflow.png`
+- **Summary:** Zie 12 maanden vooruit of je je btw, voorlopige aanslag en vaste lasten kunt betalen.
+
+### Description
+Wisselende inkomsten? Grote btw-rekening in april? De Cashflowplanner laat per maand zien wat er op je rekening staat.
+- Vul per maand je verwachte omzet, kosten en privé-opnames in
+- Btw-betaling automatisch in de maand na elk kwartaal
+- Klanten die een maand later betalen? Instelbaar
+- Voorlopige aanslag en investeringen meegenomen
+- Rood = onder je buffer; laagste punt en saldo na 12 maanden in één oogopslag
+Werkt in Excel, Google Spreadsheets, LibreOffice en Numbers. Een planning, geen garantie.
+
+---
+## Product 4 — Bundel (paid)
+- **Name:** Boekfris Bundel — Zzp-administratie 2027 + Cashflowplanner
+- **URL slug:** `bundel` · **Price:** €39 (separately €48)
+- **Files:** all 4 files from products 1 and 3
+- **Summary:** Je administratie én je cashflow in orde. € 9 voordeel.
+- **Description:** product 1 description + product 3 bullets, with a first line: "Alles van Boekfris in één keer — € 39 in plaats van € 48."
+
+---
+## Product 5 — English edition (paid)
+- **Name:** Boekfris — Dutch Freelancer (ZZP) Admin Spreadsheet 2027, English edition
+- **URL slug:** `en-2027` · **Price:** €29
+- **Files:** `product/dist/Boekfris-Dutch-Freelancer-Admin-2027-EN.xlsx`, `...-2027-EN-EXAMPLE.xlsx`
+- **Summary:** Invoices, hours, expenses, Dutch VAT return and income-tax reserve — in English, for freelancers in the Netherlands.
+
+### Description
+Freelancing in the Netherlands, but Dutch bookkeeping tools are all in Dutch? This spreadsheet gives you the Dutch structure with English labels — and the official Dutch terms in brackets so you recognise them in Mijn Belastingdienst.
+- Invoices with automatic VAT (incl. reverse charge and EU B2B), printable/PDF
+- Hours with the 1,225-hour criterion counter
+- Expenses, mileage (€ 0.25/km), assets with depreciation + KIA
+- Dutch VAT return per quarter (boxes 1a, 1b, 1e, 3b, 5b) with deadlines
+- Income tax + Zvw reserve with 2027 rates and credits
+- Reminder/demand letters with Dutch statutory interest and collection costs
+Works in Excel, Google Sheets, LibreOffice and Numbers. Not tax advice. The 30% ruling does not apply to self-employment income. 14-day money back.
+
+## Product 6 — English Lite (free)
+- **Slug:** `en-lite` · **Price:** €0+ · **File:** `...-Lite-EN.xlsx` (+ EXAMPLE)
+- **Summary:** Free English invoice + hours spreadsheet for freelancers in the Netherlands.
+
+## Cross-sell settings (Gumroad → product → "Upsells" / checkout)
+- On product 1 checkout: offer upgrade to the Bundel (+€10).
+- Lite thank-you note: link to product 1 and the Bundel.
