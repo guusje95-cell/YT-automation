@@ -1,0 +1,32 @@
+# Launch checklist — the only steps that need the owner (≈45 minutes, once)
+
+Everything else is built and tested. These steps involve accounts, identity, payouts or legal registration,
+which I am not allowed to do for you. After step 3, send me the values in **bold** and I finish the rest.
+
+## 1. Legal (10 min)
+- [ ] Search "Boekfris" in the KVK handelsnamen search (kvk.nl) and at BOIP (boip.int). If it's taken, tell me and I rebrand (one config change plus a logo tweak).
+- [ ] Register "Boekfris" as a trade name of your existing eenmanszaak, or register an eenmanszaak. Check with your adviser how Gumroad payouts go in your VAT return (`strategy/legal_tax_nl.md`).
+
+## 2. Gumroad, the shop: payment, delivery, VAT, receipts (20 min)
+- [ ] Create a free account at gumroad.com (username e.g. `boekfris`). Set up payouts to your bank account yourself; I must not do this.
+- [ ] New product → Digital product → follow `sales/gumroad_listing.md` **Product 1** (upload the 2 .xlsx files from `product/dist/`, cover image and thumbnail from `sales/`).
+- [ ] Same for **Product 2 (Lite)**, price €0+.
+- [ ] **Check the VAT display:** open your product page in a private window as an NL visitor. If checkout shows €29 + VAT, set the price to €23.97 so the total is €29.00.
+- [ ] Emails → Workflows: paste the texts from `sales/emails.md` (optional but recommended).
+- [ ] Settings → Advanced → create an application and copy its **access token** (for the automatic weekly report). Do not paste it in chat: add it in GitHub → repo Settings → Secrets → Actions as `GUMROAD_ACCESS_TOKEN`.
+
+## 3. Website hosting, free (10 min)
+- [ ] Create a free Cloudflare account → Workers & Pages → Create → Pages → Connect to Git → this repository.
+  - Production branch: the branch where this work lands (after you merge it)
+  - Build command: `python3 business/boekfris/site/build.py --production`
+  - Build output directory: `business/boekfris/site/dist`
+  - Project name: `boekfris` (→ https://boekfris.pages.dev)
+- [ ] In the Pages project: Metrics → enable Web Analytics (free, cookieless).
+- [ ] Send me: **Gumroad product URLs (2)**, **support email address** (a free mailbox you forward to yourself, or your existing one), **name / city / KVK number** for the legal pages. I'll fill in `site/config.json`; the production build refuses to run until these are set.
+
+## 4. Search engines (5 min)
+- [ ] Google Search Console → add property `https://boekfris.pages.dev/` → choose "HTML file" verification → send me the file name; I add it to the site. Then submit `sitemap.xml`.
+
+## Not needed / explicitly not done
+- No domain purchase (boekfris.pages.dev is free; `boekfris.nl` would cost ~€10/yr and needs your approval).
+- No paid tools, ads or trials.

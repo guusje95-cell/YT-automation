@@ -1,5 +1,7 @@
 # Project status — YouTube automation business
 
+> 2026-12-06: Phase-1 re-selection across 20 options chose **Boekfris** (`business/boekfris/`) as the primary business (faster time to revenue, €0 cost, MoR checkout). This YouTube project is parked, not deleted. Status below is unchanged since 2026-10-26.
+
 _Last updated: 2026-10-26 (session 2: quality overhaul). Labels: **Fact** = observed/tested; **Est** = estimate; **Assumption**._
 
 ## Where we are

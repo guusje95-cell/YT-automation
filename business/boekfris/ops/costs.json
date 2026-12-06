@@ -1,0 +1,11 @@
+{
+  "_doc": "All operating costs. Every entry must be approved by the owner before it is incurred. Platform fees are taken from the Gumroad API, not listed here.",
+  "monthly": [
+    {"item": "Hosting (Cloudflare Pages, free plan)", "eur_per_month": 0},
+    {"item": "Analytics (Cloudflare Web Analytics, free)", "eur_per_month": 0},
+    {"item": "Gumroad account (no monthly fee)", "eur_per_month": 0}
+  ],
+  "one_off": [
+    {"item": "Domain name (not purchased; using boekfris.pages.dev)", "eur": 0}
+  ]
+}

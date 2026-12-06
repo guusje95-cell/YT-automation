@@ -1,0 +1,43 @@
+{
+  "_doc": "Single source of truth for Dutch tax parameters used by the workbook and the website calculators. Under AOW age. Verified 2026-12-06. Update yearly when the Belastingdienst publishes final figures (mid-December).",
+  "sources": {
+    "box1_2026": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen (2026 edition, via KVK/Consumentenbond summary)",
+    "kortingen_2026": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/heffingskortingen",
+    "box1_kortingen_2027": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+    "zvw": "https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/inkomensafhankelijke_bijdrage_zorgverzekeringswet ; 2027 per Regeling zorgverzekering (taxlive.nl, 2026-11)",
+    "ondernemersaftrek_2027": "Belastingplan 2027 (aangenomen Tweede Kamer 12-11-2026; Eerste Kamer pending at time of writing): zelfstandigenaftrek EUR 900, startersaftrek EUR 10",
+    "km": "Ondernemersplein / Belastingdienst: EUR 0,25 per km from 1-1-2026, made structural in Belastingplan 2027"
+  },
+  "years": {
+    "2026": {
+      "schijf1_grens": 38883, "schijf1_tarief": 0.3575,
+      "schijf2_grens": 78426, "schijf2_tarief": 0.3756,
+      "schijf3_tarief": 0.4950,
+      "ahk_max": 3115, "ahk_start": 29736, "ahk_pct": 0.06398,
+      "ak_b1": 11965, "ak_p1": 0.08324,
+      "ak_b2": 25845, "ak_base2": 996, "ak_p2": 0.31009,
+      "ak_b3": 45592, "ak_base3": 5300, "ak_p3": 0.01950,
+      "ak_max": 5685, "ak_p4": 0.06510,
+      "zelfstandigenaftrek": 1200, "startersaftrek": 2123,
+      "mkb_vrijstelling": 0.127,
+      "zvw_pct": 0.0485, "zvw_max": 79409,
+      "km_tarief": 0.25, "kor_drempel": 20000, "urencriterium": 1225,
+      "status": "definitief"
+    },
+    "2027": {
+      "schijf1_grens": 39337, "schijf1_tarief": 0.3584,
+      "schijf2_grens": 80819, "schijf2_tarief": 0.3802,
+      "schijf3_tarief": 0.4950,
+      "ahk_max": 3164, "ahk_start": 30910, "ahk_pct": 0.06340,
+      "ak_b1": 12438, "ak_p1": 0.08273,
+      "ak_b2": 26865, "ak_base2": 1029, "ak_p2": 0.30297,
+      "ak_b3": 47784, "ak_base3": 5400, "ak_p3": 0.01869,
+      "ak_max": 5791, "ak_p4": 0.06510,
+      "zelfstandigenaftrek": 900, "startersaftrek": 10,
+      "mkb_vrijstelling": 0.127,
+      "zvw_pct": 0.0502, "zvw_max": 82543,
+      "km_tarief": 0.25, "kor_drempel": 20000, "urencriterium": 1225,
+      "status": "voorlopig (voorlopige aanslag 2027; Belastingplan 2027 nog niet door Eerste Kamer bij controle)"
+    }
+  }
+}

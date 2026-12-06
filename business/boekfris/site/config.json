@@ -1,0 +1,12 @@
+{
+  "_doc": "Fill the TODO values after the owner creates the Gumroad account (see ops/LAUNCH_CHECKLIST.md). build.py refuses --production while TODO values remain.",
+  "site_url": "https://boekfris.pages.dev",
+  "gumroad_full": "TODO",
+  "gumroad_lite": "TODO",
+  "support_email": "TODO",
+  "operator_name": "TODO",
+  "operator_kvk": "TODO",
+  "operator_city": "TODO",
+  "price_full": "29",
+  "cloudflare_beacon_token": ""
+}
