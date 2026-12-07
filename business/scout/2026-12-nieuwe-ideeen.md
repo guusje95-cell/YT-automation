@@ -47,3 +47,16 @@ Bevinding: er is geen betrouwbare bron die dat ondersteunt voor een legaal model
 - Leadgen zonnepanelen: consumentenmarkt 2025 ~80% onder 2023; Coolblue betaalt sinds 1-1-2026 niet meer voor deze leads. → afgewezen. Wel B2B-leads via Daisycon: Leadinfo €25–135 per lead; Offertevergelijker €2–31.
 - Wat wél dichter bij "een paar k" komt: een geautomatiseerde B2B-dienst, maar die vraagt acquisitie (outreach-akkoord van de eigenaar).
 Bronnen: https://www.entrepreneur.com/starting-a-business/are-you-really-making-money-in-your-sleep-or-is-it-a/503496 · https://infiniteagent.pages.dev/blog/passive-income-digital-products-2026/ · https://www.indiehackers.com/post/i-built-a-free-no-login-tools-site-and-it-quietly-made-90-with-adsense-this-month-842b010af3 · https://www.searchenginejournal.com/scaled-ai-content-often-fails-googles-crawl-economics-explain-why/ · https://gsqi.com/marketing-blog/august-2026-google-spam-update-case-studies/ · https://www.coolblue.nl/c/affiliate-zonnepanelen-faq.html · https://yotru.com/nl/blog/zonnepanelen-leads-kopen · https://daisycon.com/be/campagnes/20609-leadinfo-com · https://www.daisycon.com/sv/kampanj/18551-offertevergelijker-nl
+
+## Ronde 3: met kleine investering en een beetje eigen werk toegestaan
+Doel van de eigenaar: een paar k per maand binnen 6 maanden, met 90% zekerheid.
+Basiskansen (meest blogs/schattingen, geen officiële platformdata):
+- **Fiverr:** 70% van de verkopers <$100 per maand; ~1% ≥$2.000 per maand (GrabOn).
+- **Micro-SaaS:** 23,5% van de lanceringen uit 2025 haalt $1k MRR (BigIdeasDB, 3.787 producten).
+- **Etsy digitaal:** nieuwe shops $50–200 per maand; volwaardig inkomen kost meestal 12–18 maanden.
+- **Gumroad:** 44% van de producten verdient $0.
+- **Bestaand bedrijf kopen (Flippa):** de mediaan voor deals van $10k–100k ligt op ~1,7× de jaarwinst. €2k per maand winst kost dus ~€40–60k. Content-sites daalden in H1 2026 met 39%.
+- **AI-automatiseringsdiensten:** de vraag stijgt (Upwork: klanten voor AI-werk +109%; Fiverr: AI-automatisering +136%). Een n8n-tarief is ~$39 per uur. Vergt verkoop en klantcontact; Upwork-verificatie kan een videogesprek vragen.
+- **AI-receptionist white-label:** alleen verkopersclaims (€250–500 per klant per maand); geen NL-data.
+Conclusie: geen enkel legaal model geeft 90% zekerheid op een paar k per maand binnen 6 maanden. De enige route met hoge zekerheid is omzet kopen (kapitaal).
+Bronnen: https://grabon.com/blog/fiverr-statistics/ · https://bigideasdb.com/state-of-indie-saas-revenue-2026 · https://www.insightagent.app/guides/how-much-do-etsy-sellers-make · https://flippa.com/blog/digital-ma-insights-h1-2026/ · https://flippa.com/blog/digital-business-valuation-multiples/ · https://www.upwork.com/research/research-future-workforce-index-2026 · https://www.selfemployed.com/news/ai-freelance-skills-demand-2026/ · https://ascendautomationagency.github.io/upwork-analysis/upwork-analysis.html · https://llms.myaifrontdesk.com/white-label-reseller-agencies
