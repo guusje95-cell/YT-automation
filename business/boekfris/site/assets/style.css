@@ -1,0 +1,42 @@
+:root{--g:#0F766E;--g2:#115E59;--mint:#CCFBF1;--ink:#1F2A37;--mut:#6B7280;--bg:#FAFAF9;--amber:#F59E0B;--line:#E5E7EB;--r:14px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--g)}img{max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px}
+nav{display:flex;align-items:center;white-space:nowrap}nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{color:var(--g)}
+@media(max-width:720px){nav a.hide-m{display:none}nav a{margin-left:12px;font-size:14px}.brand{font-size:18px}.brand img{width:30px;height:30px}.btn.small{padding:7px 10px}}
+.btn{display:inline-block;background:var(--g);color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--g2)}.btn.ghost{background:#fff;color:var(--g);border:2px solid var(--g)}.btn.small{padding:8px 14px;font-size:14px}
+.hero{padding:56px 0 30px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lead{font-size:20px;color:#374151;max-width:640px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}.note{color:var(--mut);font-size:14px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+section{padding:36px 0}h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.01em;margin:0 0 14px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;box-shadow:0 10px 30px rgba(15,118,110,.08)}
+.shot figcaption{font-size:13px;color:var(--mut);padding:6px 4px 0}
+.price{border:2px solid var(--g);background:#fff;border-radius:18px;padding:28px}
+.price .amt{font-size:44px;font-weight:800}.price ul{padding-left:20px}
+.badge{display:inline-block;background:var(--mint);color:var(--g2);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{font-weight:700;cursor:pointer}
+footer{border-top:1px solid var(--line);background:#fff;margin-top:40px;padding:28px 0;font-size:14px;color:var(--mut)}
+footer a{color:var(--mut);margin-right:14px}
+/* calculators */
+.calc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.calc label{display:block;font-weight:600;margin:12px 0 4px;font-size:15px}
+.calc input,.calc select{width:100%;padding:11px 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:16px;background:#FFFDF2}
+.calc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.calc .row{grid-template-columns:1fr}}
+.out{margin-top:18px;background:var(--mint);border-radius:12px;padding:16px}
+.out .big{font-size:30px;font-weight:800;color:var(--g2)}
+table.br{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}table.br td{padding:6px 4px;border-bottom:1px solid var(--line)}table.br td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.promo{background:linear-gradient(135deg,#0F766E,#115E59);color:#fff;border-radius:var(--r);padding:22px;margin:28px 0}
+.promo a.btn{background:#fff;color:var(--g)}
+article h2{margin-top:30px}article p,article li{color:#273444}
+.crumbs{font-size:14px;color:var(--mut);margin:18px 0 0}
+.warn{background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 14px;font-size:14px}

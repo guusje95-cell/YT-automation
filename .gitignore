@@ -15,3 +15,7 @@ __pycache__/
 logs/*.log
 automation/logs/
 automation/assets/3d/
+# boekfris
+business/boekfris/site/dist/
+business/boekfris/site/ref.json
+node_modules/

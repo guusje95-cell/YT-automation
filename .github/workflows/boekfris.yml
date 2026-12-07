@@ -1,0 +1,67 @@
+name: boekfris
+on:
+  push:
+    paths: ["business/boekfris/**", ".github/workflows/boekfris.yml"]
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays 06:17 UTC: weekly report + tax-parameter check
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write   # weekly report is posted as an issue -> e-mail + GitHub app notification to the owner
+
+jobs:
+  test:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq libreoffice-calc
+      - run: pip install openpyxl==3.1.5 pillow
+      - name: Build + test workbook (LibreOffice recalculation)
+        working-directory: business/boekfris/product
+        run: |
+          python build_workbook.py --all && python build_cashflow.py --all
+          python test_workbook.py && python test_cashflow.py && python test_en.py
+      - name: Build + test site (Playwright)
+        working-directory: business/boekfris/site
+        run: |
+          python build.py
+          npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+          python -c "import sys,json;sys.path.insert(0,'../product');from tax_reference import reserve;print(json.dumps({f'{w}_{y}_{u}_{s}':round(reserve(w,y,u,s)['totaal'],2) for w in (15000,45000,90000) for y in ('2026','2027') for u in (True,False) for s in (True,False)}))" > ref.json
+          node test_site.mjs ref.json
+
+  weekly:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tax parameters still match belastingdienst.nl
+        id: params
+        continue-on-error: true
+        run: python business/boekfris/ops/params_check.py > params.txt 2>&1; rc=$?; cat params.txt; exit $rc
+      - name: Sales report
+        if: ${{ always() }}
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$GUMROAD_ACCESS_TOKEN" ]; then echo "No GUMROAD_ACCESS_TOKEN secret yet - skipping report"; exit 0; fi
+          python business/boekfris/ops/report.py
+          git config user.name "boekfris-bot" && git config user.email "actions@users.noreply.github.com"
+          git add business/boekfris/ops/dashboard.md business/boekfris/ops/reports && git commit -m "boekfris: weekly report" && git push || echo "nothing to commit"
+      - name: Notify owner (GitHub issue -> e-mail + app)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARAMS: ${{ steps.params.outcome }}
+        run: |
+          D=$(date +%F)
+          {
+            echo "@guusje95-cell — Boekfris weekrapport $D"
+            echo
+            if [ "$PARAMS" = "success" ]; then echo "✅ Alle belastingcijfers kloppen nog met belastingdienst.nl."; else echo "⚠️ **Actie nodig:** een belastingcijfer is veranderd. Claude past dit aan in de volgende run."; echo; echo '```'; tail -20 params.txt; echo '```'; fi
+            echo
+            if [ -f business/boekfris/ops/dashboard.md ]; then cat business/boekfris/ops/dashboard.md; else echo "Nog geen verkoopdata (Gumroad-token nog niet ingesteld)."; fi
+            echo; echo "---"; echo "_Automatisch gemaakt door de Boekfris-workflow._"
+          } > body.md
+          gh api repos/${{ github.repository }}/issues -f title="Boekfris weekrapport $D" -F body=@body.md --jq .html_url

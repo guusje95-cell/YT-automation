@@ -1,0 +1,405 @@
+{
+ "_doc": "FICTITIOUS test data for report.py. Not real sales.",
+ "sales": [
+  {
+   "id": "p0",
+   "created_at": "2027-01-28T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite-1@example.invalid"
+  },
+  {
+   "id": "p1",
+   "created_at": "2027-01-25T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite0@example.invalid"
+  },
+  {
+   "id": "f2",
+   "created_at": "2027-01-13T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite2@example.invalid"
+  },
+  {
+   "id": "p3",
+   "created_at": "2027-02-23T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite2@example.invalid"
+  },
+  {
+   "id": "p4",
+   "created_at": "2027-02-18T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://boekfris.pages.dev/",
+   "email": "lite3@example.invalid"
+  },
+  {
+   "id": "f5",
+   "created_at": "2027-02-10T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite5@example.invalid"
+  },
+  {
+   "id": "f6",
+   "created_at": "2027-03-27T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite6@example.invalid"
+  },
+  {
+   "id": "p7",
+   "created_at": "2027-02-16T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite6@example.invalid"
+  },
+  {
+   "id": "p8",
+   "created_at": "2027-01-24T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite7@example.invalid"
+  },
+  {
+   "id": "p9",
+   "created_at": "2027-01-17T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://boekfris.pages.dev/",
+   "email": "lite8@example.invalid"
+  },
+  {
+   "id": "p10",
+   "created_at": "2027-02-27T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite9@example.invalid"
+  },
+  {
+   "id": "f11",
+   "created_at": "2027-03-19T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite11@example.invalid"
+  },
+  {
+   "id": "p12",
+   "created_at": "2027-02-26T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite11@example.invalid"
+  },
+  {
+   "id": "f13",
+   "created_at": "2027-01-19T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite13@example.invalid"
+  },
+  {
+   "id": "f14",
+   "created_at": "2027-02-26T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite14@example.invalid"
+  },
+  {
+   "id": "f15",
+   "created_at": "2027-01-25T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite15@example.invalid"
+  },
+  {
+   "id": "p16",
+   "created_at": "2027-02-23T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite15@example.invalid"
+  },
+  {
+   "id": "f17",
+   "created_at": "2027-03-21T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite17@example.invalid"
+  },
+  {
+   "id": "f18",
+   "created_at": "2027-03-26T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite18@example.invalid"
+  },
+  {
+   "id": "p19",
+   "created_at": "2027-01-26T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite18@example.invalid"
+  },
+  {
+   "id": "f20",
+   "created_at": "2027-01-25T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite20@example.invalid"
+  },
+  {
+   "id": "f21",
+   "created_at": "2027-03-28T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite21@example.invalid"
+  },
+  {
+   "id": "f22",
+   "created_at": "2027-03-15T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite22@example.invalid"
+  },
+  {
+   "id": "p23",
+   "created_at": "2027-01-10T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite22@example.invalid"
+  },
+  {
+   "id": "f24",
+   "created_at": "2027-01-22T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite24@example.invalid"
+  },
+  {
+   "id": "f25",
+   "created_at": "2027-03-21T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite25@example.invalid"
+  },
+  {
+   "id": "p26",
+   "created_at": "2027-02-27T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite25@example.invalid"
+  },
+  {
+   "id": "p27",
+   "created_at": "2027-03-26T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite26@example.invalid"
+  },
+  {
+   "id": "p28",
+   "created_at": "2027-01-23T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite27@example.invalid"
+  },
+  {
+   "id": "f29",
+   "created_at": "2027-03-27T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite29@example.invalid"
+  },
+  {
+   "id": "f30",
+   "created_at": "2027-03-23T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite30@example.invalid"
+  },
+  {
+   "id": "f31",
+   "created_at": "2027-02-23T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite31@example.invalid"
+  },
+  {
+   "id": "p32",
+   "created_at": "2027-03-27T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite31@example.invalid"
+  },
+  {
+   "id": "p33",
+   "created_at": "2027-03-10T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite32@example.invalid"
+  },
+  {
+   "id": "p34",
+   "created_at": "2027-03-15T10:00:00Z",
+   "product_name": "Boekfris 2027",
+   "price": 2900,
+   "gumroad_fee": 340,
+   "refunded": false,
+   "referrer": "direct",
+   "email": "lite33@example.invalid"
+  },
+  {
+   "id": "f35",
+   "created_at": "2027-01-12T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite35@example.invalid"
+  },
+  {
+   "id": "f36",
+   "created_at": "2027-01-24T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite36@example.invalid"
+  },
+  {
+   "id": "f37",
+   "created_at": "2027-02-17T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite37@example.invalid"
+  },
+  {
+   "id": "f38",
+   "created_at": "2027-03-15T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite38@example.invalid"
+  },
+  {
+   "id": "f39",
+   "created_at": "2027-01-15T10:00:00Z",
+   "product_name": "Boekfris Lite",
+   "price": 0,
+   "gumroad_fee": 0,
+   "refunded": false,
+   "referrer": "https://www.google.com/",
+   "email": "lite39@example.invalid"
+  }
+ ]
+}

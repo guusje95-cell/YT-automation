@@ -1,3 +1,5 @@
+> **New (2026-12-06): Boekfris**, a second, faster-to-revenue business, lives in `business/boekfris/` (a Dutch zzp-administratie workbook sold via Gumroad). Start at `business/boekfris/README.md`; owner steps in `business/boekfris/ops/LAUNCH_CHECKLIST.md`. The YouTube pipeline below is parked until its channel setup is done.
+
 # YT-automation — Parsec Notes (working name)
 
 An automated, quality-gated production system for a faceless YouTube channel of **space explainers built from real
