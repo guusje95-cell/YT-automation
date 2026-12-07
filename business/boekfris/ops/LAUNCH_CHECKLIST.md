@@ -1,5 +1,7 @@
 # Launch checklist — the only steps that need the owner (≈45 minutes, once)
 
+> Faster: do only the identity/payout steps yourself (legal, Gumroad sign-up + payouts, Cloudflare sign-up), then paste `ops/COWORK_OPDRACHT.md` into Claude Cowork; it does steps 2–3 for you.
+
 Everything else is built and tested. These steps involve accounts, identity, payouts or legal registration,
 which I am not allowed to do for you. After step 3, send me the values in **bold** and I finish the rest.
 
@@ -18,7 +20,7 @@ which I am not allowed to do for you. After step 3, send me the values in **bold
 
 ## 3. Website hosting, free (10 min)
 - [ ] Create a free Cloudflare account → Workers & Pages → Create → Pages → Connect to Git → this repository.
-  - Production branch: the branch where this work lands (after you merge it)
+  - Production branch: `claude/ai-entrepreneur-business-hbedva` (every push I make then goes live automatically)
   - Build command: `python3 business/boekfris/site/build.py --production`
   - Build output directory: `business/boekfris/site/dist`
   - Project name: `boekfris` (→ https://boekfris.pages.dev)
