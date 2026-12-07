@@ -14,6 +14,18 @@ Hoi {first_name},
 Tip: gele cellen = invoer, de rest rekent vanzelf.
 Vragen? Antwoord op deze mail.
 
+**Day 7 — Subject: Mag ik je iets vragen? (review)**
+Hoi {first_name},
+Je werkt nu een week met Boekfris. Wil je een eerlijke review achterlaten? Positief of kritisch, allebei helpt andere zzp'ers om te kiezen.
+→ Ga naar gumroad.com/library, open Boekfris en kies het aantal sterren. Dat kost 30 seconden.
+Loop je ergens tegenaan? Antwoord gerust op deze mail, dan helpen we je verder.
+_(Same e-mail on day 7 in the workflows for the Cashflowplanner, the Bundel and the English edition; English text below.)_
+
+**Day 7 (English edition) — Subject: Quick favour? (review)**
+Hi {first_name}, you've had Boekfris for a week now. Would you leave an honest review, positive or critical? Both help other freelancers decide.
+→ Open gumroad.com/library, open Boekfris and pick your stars. It takes 30 seconds.
+Stuck on something? Just reply to this e-mail.
+
 **Day 10 — Subject: Je eerste btw-aangifte met Boekfris**
 Aan het eind van elk kwartaal open je het tabblad **Btw-aangifte**. Daar staan de bedragen per rubriek, precies zoals je ze invult in Mijn Belastingdienst Zakelijk, plus de uiterste datum.
 Verkoop je diensten aan bedrijven in andere EU-landen (rubriek 3b)? Vergeet dan de ICP-opgave niet.
@@ -35,3 +47,7 @@ Boekfris 2028: email only buyers who opted in, offer the new edition. Never auto
 Short explanation of cashflow gaps around VAT deadlines, plus a link to the Cashflowplanner (€19). Bundle buyers excluded.
 **Lite users, day 21 — Subject: Je administratie compleet voor € 39**
 The Bundel offer. Sent once, with an unsubscribe link.
+
+## Review rules (Etsy anti-shilling + EU Omnibus)
+Every buyer gets the same neutral request: an honest review, positive or critical. No reward, no discount, never sent only to happy customers, and no request to change a review.
+Etsy also sends its own review reminder to buyers; we add no extra Etsy messages beyond the order message below.

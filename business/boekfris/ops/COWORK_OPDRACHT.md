@@ -45,7 +45,7 @@ Meld wat je zag.
 
 **Stap 4: upsells en e-mails.**
 - Stel de cross-sell/upsells in volgens het laatste hoofdstuk van `gumroad_listing.md`.
-- Maak onder Emails → Workflows de flows uit `emails.md`, alleen voor kopers.
+- Maak onder Emails → Workflows de flows uit `emails.md`, alleen voor kopers, inclusief de review-mail op dag 7 voor elk betaald product.
 
 **Stap 5: token voor het weekrapport.**
 - Maak in Gumroad Settings → Advanced een application aan ("Boekfris rapport"), met redirect-URI `http://localhost`, en genereer een access token.
@@ -87,7 +87,7 @@ Je zet mijn vier Boekfris-producten op Etsy. Ik ben ingelogd op Etsy (Shop Manag
 
 1. Gebruik de uitgepakte zip uit deel A. Heb je die niet meer, download hem dan opnieuw van de branch `claude/ai-entrepreneur-business-hbedva`.
 2. Volg in `business/boekfris/sales/etsy/listings.md` eerst **Shop settings**:
-   - secties, aankondiging, About en beleid;
+   - secties, aankondiging, About, beleid en de "Message to buyers";
    - mijn btw-id: vraag het mij en vul het in bij de Etsy-instellingen;
    - laat Offsite Ads aan staan.
 3. Maak listing 1 t/m 4 precies zoals in dat bestand:

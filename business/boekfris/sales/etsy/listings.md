@@ -9,6 +9,9 @@ workbooks by `make_images.mjs`). Free Lite editions are not listed on Etsy (Etsy
 - **Shop announcement:** Excel-templates voor zzp'ers in Nederland: administratie, btw-aangifte, belasting reserveren en cashflow. Geen abonnement. · Spreadsheets for freelancers in the Netherlands, also in English.
 - **About:** Boekfris maakt eenvoudige spreadsheets voor zzp'ers, met de actuele Nederlandse tarieven. Elk bestand wordt automatisch getest tegen de officiële cijfers van de Belastingdienst. Ontworpen door Boekfris, gemaakt met hulp van AI-tools.
 - **Policies (digital):** Instant download. Niet tevreden? Stuur binnen 14 dagen een bericht en je krijgt je geld terug. · Not happy? Message us within 14 days for a refund.
+- **Message to buyers** (Shop settings → "Message to buyers", sent with every order), NL + EN:
+  > Bedankt voor je aankoop! Begin met het tabblad **Start**: in 5 minuten ben je op weg. Updates zijn gratis; je persoonlijke update-link staat in *Boekfris-updates.pdf* in je download. Vragen? Stuur een bericht via Etsy. Na een paar dagen vraagt Etsy je om een review. Een eerlijke mening, positief of kritisch, helpt andere zzp'ers enorm.
+  > Thanks for your purchase! Start with the **Start** tab: you're set up in 5 minutes. Updates are free; your personal update link is in *Boekfris-updates.pdf*. Questions? Message us on Etsy. In a few days Etsy will ask you for a review. An honest opinion, positive or critical, really helps other freelancers.
 - **VAT ID:** add the owner's btw-id in Etsy settings (otherwise Etsy charges VAT on its seller fees).
 - **Offsite Ads:** leave on (Etsy only charges 15% on a sale that its ads actually brought in, max $100; opting out is possible until $10,000 revenue). Revisit after the first 20 sales.
 
