@@ -97,3 +97,23 @@ Je zet mijn vier Boekfris-producten op Etsy. Ik ben ingelogd op Etsy (Shop Manag
    - Wordt de btw bovenop €29 gerekend? Pas dan de vier prijzen aan naar de "excl."-bedragen in het bestand.
    - Meld wat je zag.
 5. Rapporteer: de vier Etsy-links, de btw-weergave, of er een openingsvergoeding was en hoe hoog, en wat niet lukte.
+
+---
+
+# Deel C: wekelijkse publicatie (eenmalig instellen als geplande taak in Cowork)
+
+_Maak in Cowork een geplande taak, elke woensdag om 10:00, met de tekst hieronder. Je computer en Chrome moeten op dat moment aan staan, met de logins op GitHub, Gumroad en Etsy._
+
+---
+
+Open op github.com, in de repository `guusje95-cell/YT-automation` op de branch `claude/ai-entrepreneur-business-hbedva`, het bestand `business/boekfris/ops/publish_queue.md`.
+
+Staat er geen item met status `ready`? Stop dan en meld "niets te publiceren".
+
+Anders doe je per `ready`-item:
+1. Download de genoemde bestanden en afbeeldingen. Een bestand open je op GitHub en download je met de knop "Download raw file".
+2. Maak het product (Gumroad) en/of de listing (Etsy) precies volgens het genoemde listing-bestand.
+
+Dezelfde harde regels als in deel A en B gelden: niets betalen behalve de normale Etsy-listingkosten, geen bankgegevens, geen geheimen in de chat, teksten letterlijk overnemen, en bij twijfel stoppen.
+
+Sluit af met een rapport: per item de nieuwe links, en wat niet lukte.
