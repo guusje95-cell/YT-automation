@@ -1,0 +1,40 @@
+# Nieuwe ideeën: volledig automatisch, anoniem, €0 (2026-12-07)
+
+De eigenaar twijfelt aan Boekfris en wil nieuwe richtingen: alles geautomatiseerd, nooit in beeld.
+Feit = gevonden in een bron. Schatting = verwachting, geen resultaat.
+
+## Belangrijkste inzicht
+Bij Boekfris moeten wij zelf kopers vinden (SEO, Etsy-ranking), en die kopers zijn mensen die vertrouwen willen.
+Beter zijn **marktplaatsen waar de kopers al zoeken en waar de software zelf het product is**. Dan is er geen klantcontact, geen gezicht en geen marketing nodig.
+
+## Top 3
+| # | Idee | Waarom automatisch / anoniem | Data | Jouw werk |
+|---|---|---|---|---|
+| 1 | **Apify Store: betaalde "Actors"** (data-tools en MCP-tools voor AI-agents), betaald per gebruik | Apify host, factureert en betaalt maandelijks uit. Ik bouw, test en update de code. Een shopnaam is genoeg. | Feit: Apify betaalde in sept. 2025 $563k uit aan ontwikkelaars (6× meer dan een jaar eerder) en sinds de start in totaal >$4M. Top-makers halen >$10k per maand. Ontwikkelaar krijgt 80% min de rekenkosten. Kanttekening: de meeste verdienen weinig. | Eenmalig: gratis account + KYC + uitbetaling (PayPal of bank) |
+| 2 | **Framer-templates** (website-templates) | De marktplaats brengt de kopers; 100% van de omzet is voor de maker, plus 50% referral. | Feit: Framer betaalde in 2025 $6,5M aan makers. Anekdotes: van $11 naar $2.500 per maand in één jaar; één maker haalde $13k in een maand. | Account + uitbetaling. Bouwen gebeurt in de Framer-editor (via Cowork), dus lastiger te automatiseren. |
+| 3 | **Shopify-app** (kleine nuttige app, abonnement) | Kopers zoeken in de App Store; je houdt 100% tot $1M. | Feit: ~22.500 apps; de middengroep haalt $2k–20k MRR (schatting van een derde partij); sterk geconcentreerd. | Partner-account (gratis). Wél support per e-mail (kan ik grotendeels afhandelen) en een app-review. Meer werk, hogere beloning. |
+
+## Afgewezen of later
+- RapidAPI: 25% commissie, klachten over uitbetalingen.
+- MCP-marktplaatsen: <5% verdient iets; te vroeg.
+- Notion-marktplaats: alleen als extra kanaal (10% + Stripe).
+- Google Workspace add-ons: geen data, en je doet de belastingafdracht zelf.
+- bol.com-affiliate: geen officiële affiliate-data gevonden.
+- Eerder al afgewezen: POD, KDP-low-content, YouTube, Chrome-extensie (zie 2026-12-kansen.md).
+
+## Regels voor Apify-tools
+- Alleen officiële open data of API's die hergebruik toestaan. Voorbeelden: RDW-voertuigdata, KNMI-weer, PDOK/BAG-adressen, CBS, EU VIES-btw-check, ECB-wisselkoersen, officiële feestdagen/belastingtarieven (dat laatste hebben we al).
+- Niet: websites scrapen tegen hun voorwaarden in, persoonsgegevens (AVG), of LinkedIn/Funda en dergelijke.
+- Waarde voor de koper: één schone, betrouwbare interface plus MCP voor AI-agents, zodat ze geen eigen koppeling hoeven te bouwen.
+- Begin met 3–5 kleine tools, meet het gebruik na 30 dagen, en bouw door op wat gebruikt wordt.
+
+## Boekfris
+Boekfris is af en kost niets om te lanceren. Advies: de lancering laten doorgaan zoals gepland (één keer Cowork), maar er geen nieuwe features meer voor bouwen tot er verkopen zijn.
+
+## Bronnen
+- Apify-uitbetalingen: https://natlawreview.com/press-releases/apify-bets-1m-independent-developers-building-ais-missing-tools · https://securitybyobscurity.apify.com/challenge · https://help.apify.com/en/articles/8684010-how-does-actor-monetization-work · https://docs.apify.com/platform/actors/publishing/monetize/pay-per-event · https://dev.to/sessionzero_ai/2000-runs-in-3-days-real-revenue-data-from-launching-13-korean-scrapers-on-apify-211h
+- Framer: https://www.framer.com/help/articles/how-the-creator-program-works/ · https://framer.com/creators · https://www.framer.com/community/creator/@artem-meshkov/
+- Shopify: https://shopify.dev/apps/store/revenue-share · https://revenuehunt.com/state-of-the-shopify-app-economy/ · https://adsx.com/blog/how-much-shopify-app-developers-make · https://barn2.com/blog/shopify-app-store-saturation/
+- RapidAPI: https://docs.rapidapi.com/docs/payouts-and-finance
+- MCP: https://dev.to/nicolas_fainstein/the-state-of-mcp-monetization-in-2026-28i4 · https://apify.com/mcp/developers
+- Notion: https://www.notion.com/help/selling-on-marketplace
