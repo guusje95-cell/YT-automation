@@ -37,4 +37,6 @@ Rule: validate before building. A run that picks one of these first checks three
 | — | Huishoudboekje | Free versions exist from banks (e.g. Rabobank) and Nibud, so the gap is small | deprioritized |
 
 ## Approval-dependent income layers (see strategy/scout/2026-12-kansen.md)
-- **Affiliate layer (B):** after the owner joins Daisycon and approves, build an honest page "Excel of boekhoudapp?" plus tool pages with clearly labelled affiliate links (Jortt, Moneybird, insurance). Always disclosed; no ranking changes for money.
+- **Affiliate layer (B) — APPROVED to prepare (owner, 2026-12-07); owner still signs up at Daisycon:** after sign-up, build an honest page "Excel of boekhoudapp?" plus tool pages with clearly labelled affiliate links (Jortt, Moneybird, insurance). Always disclosed; no ranking changes for money.
+
+- **Pricing test (from `strategy/scout/2026-12-concurrentie.md`):** Etsy competitors sell at €9–15. Prepare an Etsy entry listing at €12–15 and review the prices after 30 days of data. Cowork task: collect competitor shop data (sales count, review count, "On Etsy since").
