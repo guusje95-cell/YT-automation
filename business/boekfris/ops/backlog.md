@@ -23,7 +23,7 @@ Content (one article in each run that has time left; real questions only, with s
 **Moneybird free plan stopped: alternatives without a subscription** (factual comparison; highest priority, timely) · aangifte IB zzp 2026 stap voor stap · btw-aangifte rubrieken uitgelegd · voorlopige aanslag zzp · KIA 2027 ·
 EN: how to file a Dutch VAT return as a freelancer · Dutch income tax return for freelancers · zelfstandigenaftrek explained.
 
-Marketing tasks (see strategy/marketing.md): Gumroad e-mail flow "VAT deadline reminder" for Lite users (opt-in), one per quarter · Pinterest pin images (1000×1500) for each product and tool, once the owner has a Pinterest business account.
+Marketing tasks (see strategy/marketing.md): FAQPage structured data on tools and articles (quick win) · E-book funnel "Zzp-administratie & belasting 2027" for KDP + Kobo, written from our verified articles, with AI disclosure (after the first sales; the owner sets up the accounts) · Gumroad e-mail flow "VAT deadline reminder" for Lite users (opt-in), one per quarter · Pinterest pin images (1000×1500) for each product and tool, once the owner has a Pinterest business account.
 
 ## New markets (Motor E): same engine, other buyers
 Rule: validate before building. A run that picks one of these first checks three things: (1) Etsy and Google show buyers searching for it, (2) there is room against the competition, (3) local rules matter, so that our strength (correct local figures, tested every week) counts. If a check fails, mark the item `rejected` with the reason.

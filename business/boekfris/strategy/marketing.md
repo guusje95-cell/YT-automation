@@ -66,3 +66,25 @@ refunds. After 4 weeks of data: double down on the best channel and drop the wor
   3. Trust without reviews: the free Lite (try first), the demo file, real screenshots, the 14-day money-back guarantee, sources for every figure, and the free calculators.
   4. On the site we show only real buyer reviews, good and bad, and say how we check that they come from buyers (an Omnibus requirement).
 - Sources: Etsy seller handbook / House Rules (anti-shilling): https://www.etsy.com/legal/sellers/ · Bird & Bird on ACM and fake reviews: https://www.twobirds.com/en/insights/2024/netherlands/acm-takes-action-against-fake-reviews
+
+## Other marketplaces (assessed 2026-12-07)
+| Platform | Fits? | Why | Decision |
+|---|---|---|---|
+| Amazon (products) | no | Amazon has no store for spreadsheet downloads | — |
+| **Amazon KDP (Kindle e-book)** | yes, as a funnel | Free to publish. A practical guide "Zzp-administratie & belasting 2027" with a link to the templates. AI-generated text must be disclosed to KDP; the owner does the tax and bank set-up | backlog, after the first sales |
+| **Kobo Writing Life (e-book)** | yes, as a funnel | Free, worldwide; bol.com is Kobo's Dutch partner (to verify before relying on it) | together with KDP |
+| bol.com (shop) | no | Selling on bol.com means a partner account with costs; digital templates don't fit | — |
+| Payhip / Lemon Squeezy / Ko-fi | marginal | No real marketplace traffic; this only duplicates Gumroad | no |
+| Creative Market | marginal | Design-focused, an international audience | maybe for the English edition later |
+
+Rule: a new channel only when it brings its **own buyers**. Duplicating the same listing on platforms without traffic only adds work.
+
+## Ranking in Google ("zzp belasting" and similar)
+**Honest:** head terms such as "zzp belasting" are held by the Belastingdienst, KvK, banks (Rabobank, Knab) and large bookkeeping apps. A new site will not reach #1 there within a year. Our route:
+1. **Long-tail questions with a tool as the answer.** "hoeveel belasting reserveren zzp", "urencriterium berekenen", "kia berekenen 2027", "incassokosten berekenen". There is less competition there and higher intent; each page answers completely and offers the template.
+2. **Be first with every new year or rule.** Pages for 2027 are live before January; the weekly check catches changes the same week. Freshness wins on time-sensitive searches.
+3. **A few dozen excellent pages, not thousands of thin ones.** Google's scaled-content-abuse policy (2024, enforced again in 2026) hits sites that mass-generate pages. No page per income amount, no AI filler.
+4. **Earn links:** free calculators are worth linking to. Etsy, Gumroad and e-book profiles link back. Later: ask zzp blogs and resource lists to include the free tools (this needs the owner's approval when it goes out in the owner's name).
+5. **AI search** (Google AI Overviews, ChatGPT, Perplexity): clear facts, exact amounts with official sources, FAQ blocks and an up-to-date date make our pages quotable.
+6. **Technical:** static and fast (done), sitemap and robots (done), Search Console (launch step), structured data (FAQPage; backlog).
+7. **Own domain:** `boekfris.nl` (about €10 per year) gives more trust and better click-through than `boekfris.pages.dev`. **Needs the owner's approval** (it costs money); recommended once the first sales are in.
