@@ -19,3 +19,10 @@
 - Weekly check extended to KIA and statutory interest (38 figures, all match the official pages).
 - Growth plan: `strategy/groeiplan.md`. New approval request: Etsy (listing fees).
 - Revenue €0, costs €0.
+
+## 2026-12-07 — Launch plan via Cowork + Etsy
+- Owner wants maximum automation and offered Claude Cowork. Wrote `ops/COWORK_OPDRACHT.md`: part A covers Gumroad (6 products), the VAT check, upsells, the token in GitHub Secrets and Cloudflare Pages; part B covers Etsy. Both have hard rules: no payments, no bank details, no secrets in chat.
+- Cloudflare Pages deploys from the work branch, so every tested push goes live.
+- Owner has a btw-id as freelancer. Advice: if a KvK number exists, add "Boekfris" as a trade name (free via Mijn KVK). If not, register (€85.15, owner's decision).
+- Etsy approved ("Esty ja"). Fees were checked on help.etsy.com. Built `sales/etsy/listings.md` (4 listings; titles ≤140 characters and 13 tags ≤20 characters, both checked by script) and `sales/etsy/make_images.mjs` (25 listing images from real screenshots). Also rendered English workbook screenshots (`site/assets/img/en/`) and widened the English dashboard labels.
+- Results: still €0 revenue and €0 costs; nothing is live yet.

@@ -30,8 +30,10 @@ which I am not allowed to do for you. After step 3, send me the values in **bold
 ## 4. Search engines (5 min)
 - [ ] Google Search Console → add property `https://boekfris.pages.dev/` → choose "HTML file" verification → send me the file name; I add it to the site. Then submit `sitemap.xml`.
 
-## Optional, needs your approval because it costs money (I recommend yes, after the first Gumroad sales)
-- [ ] **Etsy shop** for the Dutch and English editions. Etsy charges about $0.20 per listing (6 listings ≈ €1.15 per 4 months), possibly a one-time setup fee, 6.5% transaction fee and payment fees. Why: Dutch zzp templates are almost absent on Etsy, and Etsy brings its own buyers. Reply "Etsy ja" and I'll prepare the listings.
+## 5. Etsy (approved by the owner on 2026-12-07)
+- [ ] Open an Etsy seller account yourself: shop name `Boekfris`, identity, payout bank account, payment card for fees. Any one-time opening fee is yours to pay; Etsy shows it during set-up.
+- [ ] Paste **Deel B** of `ops/COWORK_OPDRACHT.md` into Cowork: it creates the 4 listings from `sales/etsy/listings.md` (≈ $0.80 listing fees per 4 months).
+- [ ] Etsy fees (help.etsy.com, Dec 2026): $0.20 per listing (and renewal), 6.5% transaction fee, NL payment processing 4% + €0.30. Optional Offsite Ads 15%, only on sales those ads bring in. Etsy collects the EU VAT on digital items from buyers.
 
 ## Not needed / explicitly not done
 - No domain purchase (boekfris.pages.dev is free; `boekfris.nl` would cost ~€10/yr and needs your approval).

@@ -74,3 +74,26 @@ btw-weergave: <wat je zag en wat je hebt aangepast>
 cloudflare: <url van het project, status van de eerste build>
 problemen: <alles wat niet lukte>
 ```
+
+---
+
+# Deel B: Etsy (pas plakken nadat je zelf de Etsy-shop hebt geopend)
+
+_Wat alleen jij doet: een Etsy-verkopersaccount openen met de shopnaam `Boekfris`, en zelf je identiteit, je bankrekening voor uitbetaling en je betaalkaart voor de Etsy-kosten invullen. Een eventuele eenmalige openingsvergoeding betaal je zelf; je akkoord voor Etsy is gegeven. Daarna plak je het stuk hieronder in Cowork._
+
+---
+
+Je zet mijn vier Boekfris-producten op Etsy. Ik ben ingelogd op Etsy (Shop Manager) en GitHub. Dezelfde harde regels als hiervoor gelden: niets betalen behalve de normale advertentiekosten van $0,20 per listing, geen bankgegevens, geen tokens in de chat, en teksten letterlijk overnemen.
+
+1. Gebruik de uitgepakte zip uit deel A. Heb je die niet meer, download hem dan opnieuw van de branch `claude/ai-entrepreneur-business-hbedva`.
+2. Volg in `business/boekfris/sales/etsy/listings.md` eerst **Shop settings**:
+   - secties, aankondiging, About en beleid;
+   - mijn btw-id: vraag het mij en vul het in bij de Etsy-instellingen;
+   - laat Offsite Ads aan staan.
+3. Maak listing 1 t/m 4 precies zoals in dat bestand:
+   - titel, 13 tags, beschrijving, prijs en de digitale bestanden;
+   - alle afbeeldingen uit `sales/etsy/<map>/`, in volgorde, met 01 als eerste.
+4. **Btw-controle:** bekijk listing 1 als koper uit Nederland, bijvoorbeeld in een incognitovenster.
+   - Wordt de btw bovenop €29 gerekend? Pas dan de vier prijzen aan naar de "excl."-bedragen in het bestand.
+   - Meld wat je zag.
+5. Rapporteer: de vier Etsy-links, de btw-weergave, of er een openingsvergoeding was en hoe hoog, en wat niet lukte.

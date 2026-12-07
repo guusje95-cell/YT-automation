@@ -818,6 +818,8 @@ def build(lite=False, demo=False, out=None, lang="nl"):
                 if getattr(ch, "_bf_title", None):
                     ch.title = EN[ch._bf_title]
         from translate_en import SHEETS
+        wb["Dashboard"].column_dimensions["A"].width = 36  # English labels and KOR text are longer
+        wb["Dashboard"].column_dimensions["B"].width = 28
         for nl, area in areas.items():
             wb[SHEETS[nl]].print_area = area.split("!")[-1].replace("$", "")
         fname = out or HERE / "dist" / f"Boekfris-Dutch-Freelancer-Admin-{edition}-EN{'-EXAMPLE' if demo else ''}.xlsx"
