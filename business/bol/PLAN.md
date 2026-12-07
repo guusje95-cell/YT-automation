@@ -59,7 +59,7 @@ Shortlist (calculator `bol_calculator.xlsx`; alle invoer is een schatting tot er
 Eis van de eigenaar (2026-12-07): geen voorraad in huis, niet inpakken, niet verzenden.
 - **Regel:** we kopen pas voorraad als bol **LVB heeft toegekend**. Zonder LVB beginnen we niet. Bol bepaalt zelf wie het toelaat, en nieuwe partners krijgen het niet altijd meteen.
 - **Leverancier → bol-magazijn:** de leverancier labelt met onze EAN, en een expediteur levert rechtstreeks aan het LVB-magazijn. Bol kan ook zelf labelen, voor €0,19 per artikel.
-- **Samples:** niet naar jou thuis. In plaats daarvan een inspectie in China (vanaf ~$0,10 per stuk) met foto's en een rapport.
+- **Samples:** niet naar jou thuis. In plaats daarvan foto's en video van de leverancier van de echte productie, betaling via Alibaba Trade Assurance (geld terug als het niet klopt). Een onafhankelijke inspectie in China kost meestal een dagtarief en past pas bij grotere bestellingen.
 - **Retouren:** die doet bol. Onverkoopbare retouren laat je vernietigen (€0,45 per stuk), zodat er nooit iets naar jou komt.
 - **Wat er voor jou overblijft:** identiteit, IBAN, en akkoord geven op betalingen.
 
@@ -68,7 +68,7 @@ Eis van de eigenaar (2026-12-07): geen voorraad in huis, niet inpakken, niet ver
 1. Controleer je KvK-inschrijving en voeg gratis de activiteit "webwinkel" en een handelsnaam toe. Klanten zien alleen de handelsnaam, niet jouw gezicht.
 2. Open een bol-verkopersaccount (identiteit, IBAN). Bol beoordeelt dat in maximaal ~10 weken. Vraag LVB aan.
 3. Open een Alibaba-account, betaal de samples en de batch (na mijn advies en jouw akkoord), en koop de EAN bij GS1.
-4. Keur het inspectierapport goed (foto's). Je ontvangt zelf niets.
+4. Keur de productiefoto's goed. Je ontvangt zelf niets.
 
 **Ik / Cowork (doorlopend):**
 - marktdata analyseren en het product kiezen;
