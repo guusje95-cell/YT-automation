@@ -9,3 +9,4 @@ Rules: pay nothing beyond Etsy's normal $0.20 listing fee, enter no bank details
 |---|---|---|---|---|
 | Administratie 2027, Lite, Cashflow, Bundel, EN, EN Lite | 6 products | — | `sales/gumroad_listing.md` | ready (launch, Cowork part A) |
 | Administratie 2027, Cashflow, Bundel, EN | — | 4 listings | `sales/etsy/listings.md` | ready (launch, Cowork part B) |
+| Update channels 7–9 (unlisted, €0) | 3 products | — | `sales/gumroad_listing.md` (Products 7–9) | ready |

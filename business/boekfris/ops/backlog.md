@@ -1,12 +1,13 @@
 # Backlog: what the weekly factory (W1) builds next
 
-Rules: one item per run, finished end to end (built → tested → images → listing texts → `publish_queue.md` → pushed).
+Rules: item 0 always comes first when it applies. One item per run, finished end to end (built → tested → images → listing texts → `publish_queue.md` → pushed).
 Every product must answer a real search and must be correct: tax figures come only from `params.json`, verified on official pages.
 No filler products and no duplicate listings of the same thing.
 Claims: never promise "you no longer need an accountant". Say what it does ("enough for most simple zzp situations: no staff, no bv, no stock") and name the limits.
 
 | Prio | Item | Why now | Price | Status |
 |---|---|---|---|---|
+| 0 | **Update channel:** when the URLs of Gumroad products 7–9 arrive, generate `Boekfris-updates.pdf` (NL + EN, with version, link and steps for moving data) and queue "add the PDF to the Etsy listings". Every release: bump the version, update `site/src/update.html` (changelog), queue "replace files + send update e-mail" | Buyers must always be able to get the newest version, Etsy included | — | waiting for URLs |
 | 1 | **IB-aangifte invulhulp 2026** (NL) — from your 2026 bookkeeping to the amounts per section of the 2026 income-tax return (winst, ondernemersaftrek, MKB, investeringen), with checks | Filing season Feb–1 May 2027 | €19 | todo |
 | 2 | **"Wat moet ik nu doen?" panel** on the Dashboard of every edition (free update for buyers): next VAT deadline and the amounts to enter, overdue invoices with the reminder button, what to set aside this month, missing receipts, hours criterion status | Ease of use is the main selling point: the user should never have to think about what is due | update | todo |
 | 3 | **Bank import** (free update): paste the CSV export of ING / Rabobank / ABN AMRO / bunq / Knab, and income and expenses are pre-sorted into categories with keyword rules the user can extend. Verify each bank's current export format. | Typing everything in by hand is the biggest gap against bookkeeping apps | update | todo |

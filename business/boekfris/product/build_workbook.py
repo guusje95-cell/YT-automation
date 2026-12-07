@@ -144,11 +144,11 @@ def sheet_start(wb, lite):
         ("", None),
         ("Belangrijk", H2),
         ("Dit is een hulpmiddel voor je eigen administratie, geen fiscaal advies en geen aangifteprogramma. De belastingreservering is een "
-         "schatting (alleen inkomen uit één eenmanszaak, onder de AOW-leeftijd, zonder partnerverdeling, investeringsaftrek of andere "
-         "aftrekposten). Controleer bedragen in Mijn Belastingdienst of met een adviseur. Tarieven staan in Instellingen, met bron en "
+         "schatting (alleen inkomen uit één eenmanszaak, onder de AOW-leeftijd, zonder partnerverdeling of andere "
+         "aftrekposten dan de KIA). Controleer bedragen in Mijn Belastingdienst of met een adviseur. Tarieven staan in Instellingen, met bron en "
          "status (definitief/voorlopig); je kunt ze zelf aanpassen.", None),
         ("", None),
-        ("Hulp of een fout gevonden? Mail support (adres op de productpagina). Updates van deze editie krijg je gratis.", None),
+        ("Versie 2027.1. Updates van deze editie zijn gratis: de nieuwste versie en wat er veranderd is staan op boekfris.pages.dev/update. Hulp of een fout gevonden? Mail support (adres op de productpagina).", None),
     ]
     for i, (t, f) in enumerate(lines, start=5):
         c = ws.cell(row=i, column=2, value=t)

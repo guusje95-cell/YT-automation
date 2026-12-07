@@ -113,3 +113,16 @@ Works in Excel, Google Sheets, LibreOffice and Numbers. Not tax advice. The 30% 
 ## Cross-sell settings (Gumroad → product → "Upsells" / checkout)
 - On product 1 checkout: offer upgrade to the Bundel (+€10).
 - Lite thank-you note: link to product 1 and the Bundel.
+
+---
+## Products 7–9: update channels for Etsy buyers (UNLISTED, €0)
+Etsy cannot push new files to earlier buyers, so each paid workbook gets an unlisted €0 Gumroad product that always holds the newest file.
+The link only goes into `Boekfris-updates.pdf`, which is delivered with the Etsy listing. It never goes on the public site.
+In Gumroad, turn off "Show on profile" and Discover for these products.
+| # | Name | Slug | Files |
+|---|---|---|---|
+| 7 | Boekfris 2027 — update voor kopers | `u-0cb47b72` | the 2 NL 2027 files |
+| 8 | Boekfris 2027 EN — update for buyers | `u-d7c722b2` | the 2 EN 2027 files |
+| 9 | Boekfris Cashflowplanner — update voor kopers | `u-bb613580` | the 2 cashflow files |
+After creating them, Cowork reports the 3 URLs. Claude then generates the `Boekfris-updates.pdf` files and queues "add PDF to the Etsy listings".
+On every update: replace the files on products 1/3/4/5 and 7–9, then send an update e-mail to the buyers (Gumroad → Emails, audience = customers of that product).
