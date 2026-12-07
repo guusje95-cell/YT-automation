@@ -23,3 +23,14 @@ Content (one article in each run that has time left; real questions only, with s
 EN: how to file a Dutch VAT return as a freelancer · Dutch income tax return for freelancers · zelfstandigenaftrek explained.
 
 Marketing tasks (see strategy/marketing.md): Gumroad e-mail flow "VAT deadline reminder" for Lite users (opt-in), one per quarter · Pinterest pin images (1000×1500) for each product and tool, once the owner has a Pinterest business account.
+
+## New markets (Motor E): same engine, other buyers
+Rule: validate before building. A run that picks one of these first checks three things: (1) Etsy and Google show buyers searching for it, (2) there is room against the competition, (3) local rules matter, so that our strength (correct local figures, tested every week) counts. If a check fails, mark the item `rejected` with the reason.
+
+| Prio | Market | First signal (2026-12-07) | Status |
+|---|---|---|---|
+| E1 | **Penningmeester-pakket** for NL associations and foundations (kasboek, begroting, contributie-administratie, annual report for the kascommissie) | Searching found no specific association template, only generic cash books; every association has a treasurer who changes every few years | research |
+| E2 | **Germany: Freiberufler/Kleinunternehmer** (EÜR + Umsatzsteuer, §19 UStG) | Several EÜR templates on Etsy.de, so demand exists; the market is much larger than NL; this needs German parameters checked against official sources | research |
+| E3 | **Belgium: zelfstandigen** | Neighbouring market, partly Dutch-speaking; different rules | later |
+| E4 | VvE-administratie (small owners' associations) | Excel is in use, but there are reports that it is error-prone | later |
+| — | Huishoudboekje | Free versions exist from banks (e.g. Rabobank) and Nibud, so the gap is small | deprioritized |
