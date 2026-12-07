@@ -57,3 +57,12 @@ refunds. After 4 weeks of data: double down on the best channel and drop the wor
 - Boekhuis — boek-fragment Excel template: https://download.boekhuis.nl/9789464857153_fragm-docb.pdf
 - Taxlive — zzp'ers doen boekhouding zelf: https://www.taxlive.nl/nl/documenten/nieuws/zzpers-doen-hun-boekhouding-zelf-door-gemak-van-apps/
 - Accountant.nl — 1 op 3 zzp'ers zet niets opzij: https://www.accountant.nl/nieuws/2025/3/een-op-de-drie-zzpers-zet-geen-geld-opzij-voor-inkomstenbelasting/
+
+## Reviews: only genuine ones
+- **Not allowed:** friends or family buying and getting refunded, paid reviews, or reviews in exchange for a discount. This is "shilling" under Etsy's Anti-Shilling Policy (risk: the shop is closed). In NL/EU, since the Omnibus rules (Wet oneerlijke handelspraktijken, 2022), fake reviews are always misleading. The ACM enforces this.
+- **What we do instead:**
+  1. A friendly, no-reward request in the follow-up e-mail 7 days after purchase (Gumroad workflow). Etsy also sends buyers its own review request.
+  2. **Test users:** give a few real zzp'ers (also from your own circle) a free copy in exchange for honest feedback. Quote it only with their permission, with the label "kreeg het bestand gratis als testgebruiker", and never as an Etsy or Gumroad review.
+  3. Trust without reviews: the free Lite (try first), the demo file, real screenshots, the 14-day money-back guarantee, sources for every figure, and the free calculators.
+  4. On the site we show only real buyer reviews, good and bad, and say how we check that they come from buyers (an Omnibus requirement).
+- Sources: Etsy seller handbook / House Rules (anti-shilling): https://www.etsy.com/legal/sellers/ · Bird & Bird on ACM and fake reviews: https://www.twobirds.com/en/insights/2024/netherlands/acm-takes-action-against-fake-reviews
