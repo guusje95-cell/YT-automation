@@ -55,12 +55,20 @@ Shortlist (calculator `bol_calculator.xlsx`; alle invoer is een schatting tot er
 | Buffer (inklaring, labels) | ~15 |
 | **Totaal** | **500** |
 
+## Zero-touch: jij raakt nooit een doos aan
+Eis van de eigenaar (2026-12-07): geen voorraad in huis, niet inpakken, niet verzenden.
+- **Regel:** we kopen pas voorraad als bol **LVB heeft toegekend**. Zonder LVB beginnen we niet. Bol bepaalt zelf wie het toelaat, en nieuwe partners krijgen het niet altijd meteen.
+- **Leverancier → bol-magazijn:** de leverancier labelt met onze EAN, en een expediteur levert rechtstreeks aan het LVB-magazijn. Bol kan ook zelf labelen, voor €0,19 per artikel.
+- **Samples:** niet naar jou thuis. In plaats daarvan een inspectie in China (vanaf ~$0,10 per stuk) met foto's en een rapport.
+- **Retouren:** die doet bol. Onverkoopbare retouren laat je vernietigen (€0,45 per stuk), zodat er nooit iets naar jou komt.
+- **Wat er voor jou overblijft:** identiteit, IBAN, en akkoord geven op betalingen.
+
 ## Wie doet wat
 **Jij (eenmalig, ±3 uur in totaal):**
 1. Controleer je KvK-inschrijving en voeg gratis de activiteit "webwinkel" en een handelsnaam toe. Klanten zien alleen de handelsnaam, niet jouw gezicht.
 2. Open een bol-verkopersaccount (identiteit, IBAN). Bol beoordeelt dat in maximaal ~10 weken. Vraag LVB aan.
 3. Open een Alibaba-account, betaal de samples en de batch (na mijn advies en jouw akkoord), en koop de EAN bij GS1.
-4. Ontvang één keer de samples en keur ze.
+4. Keur het inspectierapport goed (foto's). Je ontvangt zelf niets.
 
 **Ik / Cowork (doorlopend):**
 - marktdata analyseren en het product kiezen;
@@ -75,7 +83,7 @@ Shortlist (calculator `bol_calculator.xlsx`; alle invoer is een schatting tot er
 **Wat niet automatisch gaat:**
 - betalingen goedkeuren;
 - de identiteitschecks;
-- zolang LVB niet is toegekend: zelf inpakken en verzenden (bol levert de labels);
+- (geen inpakwerk: zonder LVB starten we niet);
 - klachten over het product zelf.
 
 ## Tijdpad
@@ -84,10 +92,18 @@ Shortlist (calculator `bol_calculator.xlsx`; alle invoer is een schatting tot er
 - Week 6–10: batch binnen, listing live, advertenties aan.
 - Daarna: bij ≥3 verkopen per dag de winst herinvesteren (grotere batch); vanaf ~€1.000 winst Amazon.de onderzoeken (Professional + Duitse btw).
 
+## Alternatief zonder voorraad én zonder geld: print-on-demand-marktplaatsen
+Spreadshirt, TeePublic/Redbubble en Amazon Merch on Demand maken, verzenden en verwerken retouren zelf. Jij hebt geen voorraad en betaalt niets.
+- Opbrengst: ~$2–4 per verkocht item. Merch on Demand verlaagde in juni 2026 de royalty's (~$2,44 per shirt van $19,99) en neemt maar een deel van de aanmeldingen aan.
+- Redbubble straft massaal geüploade "low-effort" ontwerpen af.
+- Een paar duizend per maand vraagt ±1.000 verkopen per maand: zeldzaam. Geschikt als gratis bijstroom, niet als hoofdbron.
+
 ## Bronnen
 - bol: aanbieden gratis, alleen commissie https://partnerplatform.bol.com/en/idp/commission · dropshipping niet toegestaan https://partnerplatform.bol.com/en/idp/dropshipping · LVB-voorwaarden https://partnerplatform.bol.com/en/idp/conditions-and-rates-lvb · https://www.bol.com/nl/nl/tc/gebruikersvoorwaarden-logistiek-via-bol-com/ · GPSR https://partnerplatform.bol.com/en/idp/gpsr · CE https://partnerplatform.bol.com/en/idp/assortment-policy-ce-marking-ece-marking · commissie-indicatie https://wisepim.com/nl/tools/bol-commissie-berekenen
 - KvK: verkopen via platform https://www.kvk.nl/starten/spullen-verkopen-via-een-online-platform/ · import China https://www.kvk.nl/internationaal/zo-bereken-je-invoerrechten-als-je-zakendoet-met-china/ · GPSR importeur https://www.kvk.nl/en/international/too-many-dangerous-products-on-the-market-gpsr-badly-needed/
 - GS1: https://gs1.nl/en/barcodes/order
 - Amazon: abonnement https://sell.amazon.es/en/precios · FBA-tarieven 2026 https://www.amalytix.com/en/knowledge/logistics/amazon-fba-fees/ · low-price FBA https://sell.amazon.de/fba-gebuhren-fur-niedrigpreisige-artikel · advertenties alleen Professional https://sell.amazon.de/werbung?lang=en-GB · Duitse btw bij FBA https://www.zunapro.com/germany/nl/blog/duitse-btw-buitenlandse-verkopers-2026 · https://www.kvk.nl/internationaal/verkopen-via-buitenlandse-marktplaatsen/
 - Marktgrootte: https://www.semrush.com/trending-websites/nl/retail · https://www.emerce.nl/nieuws/amazon-overtreft-bol-eerst-zoekvolume
+- Zero-touch: bol labelt (€0,19) en retouren/vernietigen (€0,45) https://partnerplatform.bol.com/en/need-help/logisticsviabol/label-your-items/ · https://partnerplatform.bol.com/en/idp/conditions-and-rates-lvb · LVB-aanmelding https://partnerplatform.bol.com/en/idp/logistics-via-bol-registration-form
+- POD-marktplaatsen: https://amzprep.com/amazon-merch-on-demand/ · https://fourthwall.com/blog/redbubble-alternatives · https://merchtitans.com/blog/teepublic-vs-redbubble
 - Basiskansen: https://amzprep.com/?p=63191 · https://www.marketplacepulse.com/articles/the-marketplace-pulse-seller-index-results-2026
