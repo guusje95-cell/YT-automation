@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # weekly report is posted as an issue -> e-mail + GitHub app notification to the owner
 
 jobs:
   test:
@@ -36,7 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tax parameters still match belastingdienst.nl
-        run: python business/boekfris/ops/params_check.py
+        id: params
+        continue-on-error: true
+        run: python business/boekfris/ops/params_check.py > params.txt 2>&1; rc=$?; cat params.txt; exit $rc
       - name: Sales report
         if: ${{ always() }}
         env:
@@ -46,3 +49,19 @@ jobs:
           python business/boekfris/ops/report.py
           git config user.name "boekfris-bot" && git config user.email "actions@users.noreply.github.com"
           git add business/boekfris/ops/dashboard.md business/boekfris/ops/reports && git commit -m "boekfris: weekly report" && git push || echo "nothing to commit"
+      - name: Notify owner (GitHub issue -> e-mail + app)
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARAMS: ${{ steps.params.outcome }}
+        run: |
+          D=$(date +%F)
+          {
+            echo "@guusje95-cell — Boekfris weekrapport $D"
+            echo
+            if [ "$PARAMS" = "success" ]; then echo "✅ Alle belastingcijfers kloppen nog met belastingdienst.nl."; else echo "⚠️ **Actie nodig:** een belastingcijfer is veranderd. Claude past dit aan in de volgende run."; echo; echo '```'; tail -20 params.txt; echo '```'; fi
+            echo
+            if [ -f business/boekfris/ops/dashboard.md ]; then cat business/boekfris/ops/dashboard.md; else echo "Nog geen verkoopdata (Gumroad-token nog niet ingesteld)."; fi
+            echo; echo "---"; echo "_Automatisch gemaakt door de Boekfris-workflow._"
+          } > body.md
+          gh api repos/${{ github.repository }}/issues -f title="Boekfris weekrapport $D" -F body=@body.md --jq .html_url
