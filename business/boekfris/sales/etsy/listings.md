@@ -1,5 +1,6 @@
 # Etsy listings (copy-paste ready)
 
+_The update PDFs are made by `make_update_pdfs.mjs` once Gumroad products 7–9 exist and the repository is private._
 _Owner approved Etsy on 2026-12-07 ("Esty ja"). Images: `sales/etsy/<listing>/` (2000×1500, rendered from the real
 workbooks by `make_images.mjs`). Free Lite editions are not listed on Etsy (Etsy has a minimum price); they stay on Gumroad._
 
@@ -24,7 +25,7 @@ workbooks by `make_images.mjs`). Free Lite editions are not listed on Etsy (Etsy
 
 ---
 ## 1. Zzp-administratie 2027 (NL)
-- **Price:** €29 (excl.: €23.97) · **Files:** `product/dist/Boekfris-Zzp-Administratie-2027.xlsx`, `...-2027-VOORBEELD.xlsx` · **Images:** `nl-2027/`
+- **Price:** €29 (excl.: €23.97) · **Files:** `product/dist/Boekfris-Zzp-Administratie-2027.xlsx`, `...-2027-VOORBEELD.xlsx`, `sales/etsy/updates/Boekfris-updates-nl.pdf` · **Images:** `nl-2027/`
 - **Title:** Zzp administratie Excel 2027 – facturen, urenregistratie, btw-aangifte, belasting reserveren – Nederlandse boekhouding template
 - **Tags:** zzp administratie, excel template, boekhouding excel, factuur template, urenregistratie, btw aangifte, zzp excel, freelancer nl, belasting zzp, administratie, kleine ondernemer, google sheets, urencriterium
 - **Description:** use Product 1 description from `sales/gumroad_listing.md`, then add:
@@ -33,19 +34,19 @@ workbooks by `make_images.mjs`). Free Lite editions are not listed on Etsy (Etsy
   > Ontworpen door Boekfris, gemaakt met hulp van AI-tools; alle berekeningen zijn getest tegen de officiële tarieven van de Belastingdienst. Geen fiscaal advies.
 
 ## 2. Cashflowplanner (NL)
-- **Price:** €19 (excl.: €15.70) · **Files:** `Boekfris-Cashflowplanner.xlsx`, `...-VOORBEELD.xlsx` · **Images:** `cashflow/`
+- **Price:** €19 (excl.: €15.70) · **Files:** `Boekfris-Cashflowplanner.xlsx`, `...-VOORBEELD.xlsx`, `sales/etsy/updates/Boekfris-updates-cashflow.pdf` · **Images:** `cashflow/`
 - **Title:** Cashflowplanner Excel voor zzp'ers – 12 maanden vooruit, btw per kwartaal, voorlopige aanslag – liquiditeitsplanning template
 - **Tags:** cashflow planner, cashflow excel, zzp administratie, budget planner, btw planning, liquiditeit, excel template, google sheets, freelancer nl, ondernemer, financiele planner, zzp excel, geldplanner
 - **Description:** Product 3 description from `gumroad_listing.md` + the three closing lines above.
 
 ## 3. Bundel (NL)
-- **Price:** €39 (excl.: €32.23) · **Files:** the 4 files of listings 1 and 2 · **Images:** `bundel/`
+- **Price:** €39 (excl.: €32.23) · **Files:** the 4 .xlsx files of listings 1 and 2 + `sales/etsy/updates/Boekfris-updates-bundel.pdf` (5 files, Etsy's maximum) · **Images:** `bundel/`
 - **Title:** Zzp Excel bundel 2027 – administratie + cashflowplanner – facturen, uren, btw-aangifte, belasting – Nederlandse templates
 - **Tags:** zzp administratie, zzp bundel, excel template, cashflow planner, boekhouding excel, btw aangifte, urenregistratie, factuur template, belasting zzp, google sheets, freelancer nl, kleine ondernemer, zzp excel
 - **Description:** "Alles van Boekfris in één keer — € 39 in plaats van € 48." + Product 1 description + Product 3 bullets + the closing lines.
 
 ## 4. English edition 2027
-- **Price:** €29 (excl.: €23.97) · **Files:** `Boekfris-Dutch-Freelancer-Admin-2027-EN.xlsx`, `...-2027-EN-EXAMPLE.xlsx` · **Images:** `en-2027/`
+- **Price:** €29 (excl.: €23.97) · **Files:** `Boekfris-Dutch-Freelancer-Admin-2027-EN.xlsx`, `...-2027-EN-EXAMPLE.xlsx`, `sales/etsy/updates/Boekfris-updates-en.pdf` · **Images:** `en-2027/`
 - **Title:** Dutch Freelancer ZZP Spreadsheet 2027 in English – invoices, hours, Dutch VAT return, income tax reserve – Netherlands bookkeeping
 - **Tags:** dutch freelancer, zzp spreadsheet, netherlands tax, dutch vat return, expat netherlands, freelance invoice, bookkeeping excel, self employed tax, google sheets, invoice template, hours tracker, small business, dutch bookkeeping
 - **Description:** Product 5 description from `gumroad_listing.md`, then:

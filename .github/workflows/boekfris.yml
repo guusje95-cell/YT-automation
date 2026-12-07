@@ -28,7 +28,7 @@ jobs:
         run: |
           python build.py
           npm i --no-save playwright@1 && npx playwright install --with-deps chromium
-          python -c "import sys,json;sys.path.insert(0,'../product');from tax_reference import reserve;print(json.dumps({f'{w}_{y}_{u}_{s}':round(reserve(w,y,u,s)['totaal'],2) for w in (15000,45000,90000) for y in ('2026','2027') for u in (True,False) for s in (True,False)}))" > ref.json
+          python make_ref.py > ref.json
           node test_site.mjs ref.json
 
   weekly:

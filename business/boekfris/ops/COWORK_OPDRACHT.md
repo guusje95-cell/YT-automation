@@ -17,6 +17,8 @@ Ik ben in Chrome ingelogd op GitHub, Gumroad en Cloudflare.
 - Schrijf geen reviews, testimonials of claims die niet in de teksten staan. Gebruik de teksten letterlijk.
 - Twijfel je, stop dan en vraag het mij.
 
+**Stap 0: controle.** Open op github.com de repository `guusje95-cell/YT-automation`. Staat er naast de naam "Public" in plaats van "Private"? Stop dan en meld: "repository is nog openbaar". De betaalde bestanden mogen niet openbaar zijn.
+
 **Stap 1: bestanden ophalen.**
 Download op github.com de branch `claude/ai-entrepreneur-business-hbedva` als zip (Code → Download ZIP, na het kiezen van de branch) en pak hem uit in Downloads.
 Je hebt dan nodig:
@@ -26,7 +28,7 @@ Je hebt dan nodig:
 
 **Stap 2: Gumroad, zes producten.**
 Zet eerst de valuta van het account op EUR (Settings), als dat nog niet zo is.
-Maak daarna voor Product 1 t/m 6 in `gumroad_listing.md` een "Digital product" aan, en houd je daarbij aan dat bestand:
+Maak daarna voor Product 1 t/m 6 in `gumroad_listing.md` een "Digital product" aan, en houd je daarbij aan dat bestand. Maak daarna ook **Product 7 t/m 9** (verborgen update-producten, €0, niet op het profiel en niet in Discover, met de slug uit het bestand):
 - naam, URL-slug en prijs;
 - samenvatting en beschrijving, letterlijk overgenomen;
 - de genoemde bestanden uploaden;
@@ -70,6 +72,9 @@ gumroad_cashflow: <url product 3>
 gumroad_bundle: <url product 4>
 gumroad_en: <url product 5>
 gumroad_en_lite: <url product 6>
+update_nl: <url product 7>
+update_en: <url product 8>
+update_cashflow: <url product 9>
 btw-weergave: <wat je zag en wat je hebt aangepast>
 cloudflare: <url van het project, status van de eerste build>
 problemen: <alles wat niet lukte>
@@ -77,7 +82,7 @@ problemen: <alles wat niet lukte>
 
 ---
 
-# Deel B: Etsy (pas plakken nadat je zelf de Etsy-shop hebt geopend)
+# Deel B: Etsy (pas plakken nadat je zelf de Etsy-shop hebt geopend én Claude heeft gemeld dat de update-pdf's klaarstaan)
 
 _Wat alleen jij doet: een Etsy-verkopersaccount openen met de shopnaam `Boekfris`, en zelf je identiteit, je bankrekening voor uitbetaling en je betaalkaart voor de Etsy-kosten invullen. Een eventuele eenmalige openingsvergoeding betaal je zelf; je akkoord voor Etsy is gegeven. Daarna plak je het stuk hieronder in Cowork._
 
@@ -91,7 +96,7 @@ Je zet mijn vier Boekfris-producten op Etsy. Ik ben ingelogd op Etsy (Shop Manag
    - mijn btw-id: vraag het mij en vul het in bij de Etsy-instellingen;
    - laat Offsite Ads aan staan.
 3. Maak listing 1 t/m 4 precies zoals in dat bestand:
-   - titel, 13 tags, beschrijving, prijs en de digitale bestanden;
+   - titel, 13 tags, beschrijving, prijs en de digitale bestanden, inclusief de update-pdf uit `sales/etsy/updates/`;
    - alle afbeeldingen uit `sales/etsy/<map>/`, in volgorde, met 01 als eerste.
 4. **Btw-controle:** bekijk listing 1 als koper uit Nederland, bijvoorbeeld in een incognitovenster.
    - Wordt de btw bovenop €29 gerekend? Pas dan de vier prijzen aan naar de "excl."-bedragen in het bestand.

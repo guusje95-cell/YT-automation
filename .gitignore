@@ -19,3 +19,7 @@ automation/assets/3d/
 business/boekfris/site/dist/
 business/boekfris/site/ref.json
 node_modules/
+
+# Boekfris: private update links (never commit while the repo is public)
+business/boekfris/sales/etsy/update_links.json
+business/boekfris/sales/etsy/updates/

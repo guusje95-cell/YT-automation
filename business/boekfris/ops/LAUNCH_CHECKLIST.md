@@ -5,6 +5,11 @@
 Everything else is built and tested. These steps involve accounts, identity, payouts or legal registration,
 which I am not allowed to do for you. After step 3, send me the values in **bold** and I finish the rest.
 
+## 0. Make the repository private (1 min) — required
+The repository `guusje95-cell/YT-automation` is **public**, so anyone can download the paid .xlsx files and read the sales reports there.
+GitHub → the repository → Settings → General → Danger Zone → Change visibility → **Private** (free). Cloudflare Pages and Cowork keep working.
+Note: private repositories get 2,000 free GitHub Actions minutes per month, which is enough for our tests and the weekly job.
+
 ## 1. Legal (10 min)
 - [ ] Search "Boekfris" in the KVK handelsnamen search (kvk.nl) and at BOIP (boip.int). If it's taken, tell me and I rebrand (one config change plus a logo tweak).
 - [ ] Register "Boekfris" as a trade name of your existing eenmanszaak, or register an eenmanszaak. Check with your adviser how Gumroad payouts go in your VAT return (`strategy/legal_tax_nl.md`).
