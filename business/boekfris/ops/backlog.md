@@ -30,8 +30,11 @@ Rule: validate before building. A run that picks one of these first checks three
 
 | Prio | Market | First signal (2026-12-07) | Status |
 |---|---|---|---|
-| E1 | **Penningmeester-pakket** for NL associations and foundations (kasboek, begroting, contributie-administratie, annual report for the kascommissie) | Searching found no specific association template, only generic cash books; every association has a treasurer who changes every few years | research |
+| E1b | **Penningmeester-pakket** for NL associations and foundations (kasboek, begroting, contributie-administratie, annual report for the kascommissie) | Searching found no specific association template, only generic cash books; every association has a treasurer who changes every few years | research |
 | E2 | **Germany: Freiberufler/Kleinunternehmer** (EÜR + Umsatzsteuer, §19 UStG) | Several EÜR templates on Etsy.de, so demand exists; the market is much larger than NL; this needs German parameters checked against official sources | research |
-| E3 | **Belgium: zelfstandigen** | Neighbouring market, partly Dutch-speaking; different rules | later |
+| E3 | **Belgium: zelfstandigen (hoofd- en bijberoep)**: social contributions 20.5%, exemption threshold for bijberoep, quarterly provisional contributions, management fee, plus Belgian VAT and personal income tax basics. Every figure must come from official Belgian sources (socialsecurity.be, financien.belgium.be) and go into params with a weekly check | Scout 2026-12: highest score; same language, no specific template found | **next after bank import** |
 | E4 | VvE-administratie (small owners' associations) | Excel is in use, but there are reports that it is error-prone | later |
 | — | Huishoudboekje | Free versions exist from banks (e.g. Rabobank) and Nibud, so the gap is small | deprioritized |
+
+## Approval-dependent income layers (see strategy/scout/2026-12-kansen.md)
+- **Affiliate layer (B):** after the owner joins Daisycon and approves, build an honest page "Excel of boekhoudapp?" plus tool pages with clearly labelled affiliate links (Jortt, Moneybird, insurance). Always disclosed; no ranking changes for money.
