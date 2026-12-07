@@ -19,5 +19,7 @@ Claims: never promise "you no longer need an accountant". Say what it does ("eno
 | 10 | **Huishoudboekje / privé-budget** (NL) | Very high search volume; check the competition first | €7 | research |
 
 Content (one article in each run that has time left; real questions only, with sources):
-aangifte IB zzp 2026 stap voor stap · btw-aangifte rubrieken uitgelegd · voorlopige aanslag zzp · KIA 2027 ·
+**Moneybird free plan stopped: alternatives without a subscription** (factual comparison; highest priority, timely) · aangifte IB zzp 2026 stap voor stap · btw-aangifte rubrieken uitgelegd · voorlopige aanslag zzp · KIA 2027 ·
 EN: how to file a Dutch VAT return as a freelancer · Dutch income tax return for freelancers · zelfstandigenaftrek explained.
+
+Marketing tasks (see strategy/marketing.md): Gumroad e-mail flow "VAT deadline reminder" for Lite users (opt-in), one per quarter · Pinterest pin images (1000×1500) for each product and tool, once the owner has a Pinterest business account.
