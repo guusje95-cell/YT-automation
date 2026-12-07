@@ -38,3 +38,12 @@ Boekfris is af en kost niets om te lanceren. Advies: de lancering laten doorgaan
 - RapidAPI: https://docs.rapidapi.com/docs/payouts-and-finance
 - MCP: https://dev.to/nicolas_fainstein/the-state-of-mcp-monetization-in-2026-28i4 · https://apify.com/mcp/developers
 - Notion: https://www.notion.com/help/selling-on-marketplace
+
+## Ronde 2 (zelfde dag): "een paar k per maand binnen een half jaar, volledig automatisch"
+Bevinding: er is geen betrouwbare bron die dat ondersteunt voor een legaal model met €0 start, zonder gezicht en zonder werk van de eigenaar.
+- Contentsites: 6–18 maanden tot er betekenisvol verkeer is; daarna $500–5.000 per maand per site (schatting van een blog).
+- Gratis rekentools: $87 per maand bij 3.250 views (indiehackers). ~$1.000 per maand bij 40–50k gebruikers en 2.000+ pagina's.
+- Massaal AI-/programmatic content: Google deelt sinds juni 2025 handmatige straffen uit, met spam-updates in aug./sep. 2026. Herstel is nauwelijks mogelijk. → afgewezen.
+- Leadgen zonnepanelen: consumentenmarkt 2025 ~80% onder 2023; Coolblue betaalt sinds 1-1-2026 niet meer voor deze leads. → afgewezen. Wel B2B-leads via Daisycon: Leadinfo €25–135 per lead; Offertevergelijker €2–31.
+- Wat wél dichter bij "een paar k" komt: een geautomatiseerde B2B-dienst, maar die vraagt acquisitie (outreach-akkoord van de eigenaar).
+Bronnen: https://www.entrepreneur.com/starting-a-business/are-you-really-making-money-in-your-sleep-or-is-it-a/503496 · https://infiniteagent.pages.dev/blog/passive-income-digital-products-2026/ · https://www.indiehackers.com/post/i-built-a-free-no-login-tools-site-and-it-quietly-made-90-with-adsense-this-month-842b010af3 · https://www.searchenginejournal.com/scaled-ai-content-often-fails-googles-crawl-economics-explain-why/ · https://gsqi.com/marketing-blog/august-2026-google-spam-update-case-studies/ · https://www.coolblue.nl/c/affiliate-zonnepanelen-faq.html · https://yotru.com/nl/blog/zonnepanelen-leads-kopen · https://daisycon.com/be/campagnes/20609-leadinfo-com · https://www.daisycon.com/sv/kampanj/18551-offertevergelijker-nl
