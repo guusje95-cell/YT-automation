@@ -110,6 +110,29 @@ Works in Excel, Google Sheets, LibreOffice and Numbers. Not tax advice. The 30% 
 - **Slug:** `en-lite` · **Price:** €0+ · **File:** `...-Lite-EN.xlsx` (+ EXAMPLE)
 - **Summary:** Free English invoice + hours spreadsheet for freelancers in the Netherlands.
 
+## Product 10 — IB-aangifte invulhulp 2026 (paid)
+- **Name:** Boekfris IB-aangifte invulhulp 2026 — zzp (Excel)
+- **URL slug:** `ib-2026` · **Price:** €19
+- **Files:** `product/dist/Boekfris-IB-aangifte-invulhulp-2026.xlsx`, `product/dist/Boekfris-IB-aangifte-invulhulp-2026-VOORBEELD.xlsx`
+- **Images:** `site/assets/img/ib-aangifte.png`, `site/assets/img/ib-invoer.png` (cover: `sales/etsy/ib-2026/01-hero.jpg`)
+- **Summary:** Van je administratie 2026 naar de bedragen per onderdeel van je aangifte inkomstenbelasting — met controles.
+
+### Description
+Je aangifte inkomstenbelasting 2026 als zzp'er doen (vóór 1 mei 2027), zonder te gokken welk bedrag waar hoort.
+- Vul je cijfers in (de uitleg zegt per bedrag waar je het vindt); de invulhulp zet ze in de volgorde van de aangifte
+- Winst-en-verliesrekening en balans, met controle of je winst en je vermogen op elkaar aansluiten
+- Kleinschaligheidsinvesteringsaftrek (KIA) over je investeringen
+- Zelfstandigenaftrek en startersaftrek, met urencriterium en niet-gebruikte aftrek uit eerdere jaren
+- Mkb-winstvrijstelling 12,7%
+- Eten, drinken en representatie: kiest automatisch de gunstigste regel (drempel € 5.700 of 80%)
+- Schatting: hoeveel je bijbetaalt of terugkrijgt ten opzichte van je voorlopige aanslag
+Geschikt voor één eenmanszaak zonder personeel, onder de AOW-leeftijd, zonder ander inkomen in box 1 en zonder partnerverdeling. Tarieven 2026 met officiële bron. Een hulpmiddel, geen fiscaal advies: de Belastingdienst berekent de aanslag. Werkt in Excel, Google Spreadsheets, LibreOffice en Numbers. 14 dagen geld terug.
+
+### Receipt / thank-you note
+Dank je wel! Open eerst het VOORBEELD-bestand om te zien hoe het werkt, en vul daarna het lege bestand in. Gebruik je de Boekfris-administratie? Dan staan omzet, kosten, afschrijving en uren al klaar.
+Cross-sell: offer Product 1 (Boekfris 2027) on the receipt: "Volgend jaar alles al klaar? De administratie 2027."
+
+---
 ## Cross-sell settings (Gumroad → product → "Upsells" / checkout)
 - On product 1 checkout: offer upgrade to the Bundel (+€10).
 - Lite thank-you note: link to product 1 and the Bundel.

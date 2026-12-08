@@ -21,8 +21,8 @@ jobs:
       - name: Build + test workbook (LibreOffice recalculation)
         working-directory: business/boekfris/product
         run: |
-          python build_workbook.py --all && python build_cashflow.py --all
-          python test_workbook.py && python test_cashflow.py && python test_en.py
+          python build_workbook.py --all && python build_cashflow.py --all && python build_ib_helper.py && python build_ib_helper.py --demo
+          python test_workbook.py && python test_cashflow.py && python test_en.py && python test_ib.py
       - name: Build + test site (Playwright)
         working-directory: business/boekfris/site
         run: |

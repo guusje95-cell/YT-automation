@@ -15,7 +15,7 @@ def crop(path):
     im.crop((max(0, bb[0] - 20), max(0, bb[1] - 20), min(im.width, bb[2] + 20), min(im.height, bb[3] + 20))).save(path, optimize=True)
 
 
-def render(src, areas, slug, out, tag):
+def render(src, areas, slug, out, tag, dpi=110):
     """Print the given areas of a demo workbook to PNG, one file per sheet (slug[sheet].png in out)."""
     out.mkdir(parents=True, exist_ok=True)
     wb = load_workbook(src)
@@ -29,11 +29,11 @@ def render(src, areas, slug, out, tag):
             ws.print_options.gridLines = False
         else:
             ws.sheet_state = "hidden"
-    wb.active = wb.worksheets.index(wb["Dashboard"])
+    wb.active = wb.worksheets.index(wb[next(n for n in wb.sheetnames if n in areas)])
     p = tmp / f"{tag}.xlsx"
     wb.save(p)
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(tmp), str(p)], check=True, capture_output=True, timeout=300)
-    subprocess.run(["pdftoppm", "-png", "-r", "110", str(tmp / f"{tag}.pdf"), str(tmp / f"{tag}-pg")], check=True)
+    subprocess.run(["pdftoppm", "-png", "-r", str(dpi), str(tmp / f"{tag}.pdf"), str(tmp / f"{tag}-pg")], check=True)
     pages = sorted(tmp.glob(f"{tag}-pg*.png"))
     order = [n for n in wb.sheetnames if n in areas]  # pages come out in sheet order
     assert len(pages) == len(order), (len(pages), order)
@@ -71,3 +71,7 @@ subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(
 subprocess.run(["pdftoppm", "-png", "-r", "110", "-singlefile", str(tmp / "cash.pdf"), str(OUT / "cashflow")], check=True)
 crop(OUT / "cashflow.png")
 print("cashflow.png")
+
+# IB-aangifte invulhulp 2026
+render(HERE / "dist" / "Boekfris-IB-aangifte-invulhulp-2026-VOORBEELD.xlsx",
+       {"Invoer": "A1:C30", "Aangifte": "A1:B44"}, {"Invoer": "ib-invoer", "Aangifte": "ib-aangifte"}, OUT, "ib", dpi=220)

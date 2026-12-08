@@ -53,3 +53,9 @@ workbooks by `make_images.mjs`). Free Lite editions are not listed on Etsy (Etsy
   > ✔ Instant download: an empty file + an example file with fictitious data.
   > ✔ Works in Excel, Google Sheets, LibreOffice and Numbers. No macros.
   > Designed by Boekfris with the help of AI tools; every calculation is tested against the official Dutch tax rates. Not tax advice.
+
+## 5. IB-aangifte invulhulp 2026 (NL)
+- **Price:** €19 (excl.: €15.70) · **Files:** `product/dist/Boekfris-IB-aangifte-invulhulp-2026.xlsx`, `...-2026-VOORBEELD.xlsx` · **Images:** `ib-2026/`
+- **Title:** IB aangifte 2026 zzp Excel invulhulp – winst, balans, zelfstandigenaftrek, KIA, mkb-winstvrijstelling – inkomstenbelasting template NL
+- **Tags:** ib aangifte, aangifte 2026, inkomstenbelasting, zzp excel, zzp administratie, belastingaangifte, zelfstandigenaftrek, excel template, boekhouding excel, google sheets, ondernemer nl, freelancer nl, belasting zzp
+- **Description:** Product 10 description from `sales/gumroad_listing.md` + the three closing lines of listing 1.

@@ -38,6 +38,13 @@ const L = {
     feats: ["Alles uit de Zzp-administratie 2027", "Plus de Cashflowplanner (12 maanden)", "Facturen, uren, kosten, kilometers", "Btw-aangifte en belasting reserveren", "Investeringen en herinneringen", "Btw-betalingen vooruit gepland"],
     shots: [["cashflow.png", "Cashflowplanner: 12 maanden vooruit"], ["btw-aangifte.png", "Btw-aangifte per kwartaal"], ["belasting-reserveren.png", "Belasting reserveren"]],
   },
+  "ib-2026": {
+    info: NL_INFO, tag: "Aangifte 2026 · voor 1 mei 2027", title: "IB-aangifte 2026 invullen als zzp'er",
+    sub: "Van je administratie naar de bedragen per onderdeel van je aangifte inkomstenbelasting",
+    hero: "ib-invoer.png",
+    feats: ["Winst-en-verliesrekening in de volgorde van de aangifte", "Balans + controle: sluit je winst aan?", "KIA berekend over je investeringen", "Zelfstandigen- en startersaftrek, met urencriterium", "Mkb-winstvrijstelling 12,7%", "Eten/drinken: drempel of 80%, automatisch gunstigst", "Schatting: bijbetalen of terugkrijgen", "Tarieven 2026 met officiële bron"],
+    shots: [["ib-aangifte.png", "De bedragen voor je aangifte, op een rij"], ["ib-invoer.png", "Invullen met uitleg waar je elk bedrag vindt"]],
+  },
   "en-2027": {
     info: EN_INFO, tag: "2027 edition · English", title: "Dutch freelancer (ZZP) bookkeeping in English",
     sub: "Invoices · hours & 1,225-hour criterion · expenses · mileage · assets · Dutch VAT return · income-tax reserve",

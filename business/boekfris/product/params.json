@@ -9,7 +9,8 @@
   "km": "Ondernemersplein / Belastingdienst: EUR 0,25 per km from 1-1-2026, made structural in Belastingplan 2027",
   "kia": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/investeringsaftrek-2026/kleinschaligheidsinvesteringsaftrek-2026 (2026). 2027 table not yet published on 2026-12-06: 2026 table used, flagged provisional",
   "rente": "https://www.rijksoverheid.nl/themas/economie/bescherming-van-consumenten/vraag-en-antwoord/schulden/hoogte-wettelijke-rente (consumer 4% since 1-1-2026; commercial 10,4% since 1-7-2026)",
-  "incasso": "Besluit vergoeding voor buitengerechtelijke incassokosten: 15% over first EUR 2.500 (min EUR 40), 10% next 2.500, 5% next 5.000, 1% next 190.000, 0,5% above, max EUR 6.775"
+  "incasso": "Besluit vergoeding voor buitengerechtelijke incassokosten: 15% over first EUR 2.500 (min EUR 40), 10% next 2.500, 5% next 5.000, 1% next 190.000, 0,5% above, max EUR 6.775",
+  "ib_helper_2026": "tariefsaanpassing 11,94%: https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/afbouw-tarief-aftrekposten-bij-hoog-inkomen ; drempel beperkt aftrekbare kosten EUR 5.700 / 80%: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/veranderingen-inkomstenbelasting-2026/drempel-beperkt-aftrekbare-kosten-2026 ; zelfstandigenaftrek/niet-gerealiseerd: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/zelfstandigenaftrek1/verrekenen_niet_gerealiseerde_zelfstandigenaftrek ; startersaftrek: https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/ondernemersaftrek/startersaftrek ; W&V/balans: https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2026/winst_en_verliesrekening_en_balans ; verified 2026-12-08"
  },
  "years": {
   "2026": {
@@ -48,7 +49,10 @@
    "kia_afbouw": 0.0756,
    "kia_max": 398236,
    "rente_consument": 0.04,
-   "rente_handel": 0.104
+   "rente_handel": 0.104,
+   "tariefsaanpassing_pct": 0.1194,
+   "drempel_beperkt": 5700,
+   "beperkt_pct": 0.8
   },
   "2027": {
    "schijf1_grens": 39337,
